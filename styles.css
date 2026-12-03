@@ -143,6 +143,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
   margin-top:3px;
   font-size:.62rem;
   letter-spacing:.18em;
+  margin-right:-.18em;
   text-transform:uppercase;
   color:var(--muted);
 }
@@ -374,20 +375,22 @@ body.nav-open .nav-toggle .icon-close{display:block}
 }
 .hero-mark{
   position:absolute;
-  right:-6vw;
   top:46%;
+  right:clamp(16px, 4.5vw, 72px);
   transform:translateY(-50%);
-  width:min(52vw, 640px);
+  width:min(40vw, 44vh, 540px);
+  aspect-ratio:1;
   pointer-events:none;
   user-select:none;
   z-index:0;
 }
 .hero-mark img{
   width:100%;
-  height:auto;
+  height:100%;
+  object-fit:contain;
   display:block;
   filter:brightness(0) invert(1);
-  opacity:.13;
+  opacity:.14;
 }
 .hero-copy{
   position:relative;
@@ -948,7 +951,15 @@ main{background:var(--paper)}
   .footer-nav{flex-direction:row;flex-wrap:wrap;gap:8px 16px}
   .rail{position:static}
   .team-grid{grid-template-columns:1fr 1fr}
-  .hero-mark{width:min(70vw, 420px);right:-18vw;top:8%;transform:none;opacity:.85}
+  .hero-mark{
+    width:min(68vw, 42vh, 300px);
+    right:auto;
+    left:50%;
+    top:40%;
+    transform:translate(-50%, -50%);
+    opacity:1;
+  }
+  .hero-mark img{opacity:.11}
 }
 @media (max-width:800px){
   .path-grid, .split, .process, .audience, .trio, .stat-rail, .form, .calc-result{grid-template-columns:1fr}
