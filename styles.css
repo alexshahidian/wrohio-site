@@ -689,7 +689,8 @@ main{background:var(--paper)}
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  min-height:100%;
+  /* No min-height:100%. WebKit resolves that percentage against the stretched
+     row and keeps the expanded height after <details> closes. */
 }
 .portrait{
   aspect-ratio:4 / 5;
@@ -699,12 +700,15 @@ main{background:var(--paper)}
   position:relative;
 }
 .portrait img{
+  /* Out of flow so a non-4:5 file cannot grow the frame (Chrome does this). */
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
+  max-width:none;
   object-fit:cover;
   object-position:var(--pos, 50% 18%);
   display:block;
-  position:relative;
   z-index:1;
 }
 .initials{
