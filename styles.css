@@ -1031,7 +1031,7 @@ main{background:var(--paper)}
   height:100%;
   max-width:none;
   object-fit:cover;
-  object-position:center 42%;
+  object-position:center 48%;
   z-index:0;
 }
 .hero-photo::after{
@@ -1123,7 +1123,7 @@ main{background:var(--paper)}
 }
 .community-grid{grid-template-columns:repeat(4, 1fr)}
 .review-grid{grid-template-columns:repeat(3, 1fr)}
-.video-grid{grid-template-columns:repeat(2, 1fr)}
+.video-grid{grid-template-columns:repeat(3, 1fr)}
 .tool-grid{grid-template-columns:1fr 1fr}
 .community-card,
 .review-card{
@@ -1355,6 +1355,7 @@ main{background:var(--paper)}
 @media (max-width:1100px){
   .community-grid{grid-template-columns:repeat(2, 1fr)}
   .team-preview{grid-template-columns:repeat(2, 1fr)}
+  .video-grid{grid-template-columns:1fr}
 }
 @media (max-width:800px){
   .cred-strip .container,
