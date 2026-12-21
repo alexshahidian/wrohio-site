@@ -42,95 +42,225 @@
       }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 920) setOpen(false);
+      if (window.innerWidth > 1100) setOpen(false);
     });
   }
-
-  document.querySelectorAll("form[data-mailto]").forEach(function (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      var to = form.getAttribute("data-mailto") || "info@wrohio.com";
-      var subject = form.getAttribute("data-subject") || "Message from wrohio.com";
-      var lines = [];
-      var data = new FormData(form);
-      data.forEach(function (value, key) {
-        var text = String(value).trim();
-        if (!text) return;
-        lines.push(key + ": " + text);
-      });
-      var href = "mailto:" + to
-        + "?subject=" + encodeURIComponent(subject)
-        + "&body=" + encodeURIComponent(lines.join("\r\n\r\n"));
-      var status = form.querySelector("[data-form-status]");
-      if (status) status.hidden = false;
-      window.location.href = href;
-    });
-  });
 
   var topic = new URLSearchParams(window.location.search).get("topic");
   if (topic) {
-    var select = document.querySelector("[data-topic]");
-    if (select) {
+    document.querySelectorAll("[data-topic]").forEach(function (select) {
       Array.prototype.forEach.call(select.options, function (option) {
         if (option.value.toLowerCase() === topic.toLowerCase()) select.value = option.value;
       });
-    }
+    });
   }
 
-  var calcForm = document.querySelector(".calc");
-  if (calcForm) {
-    calcForm.addEventListener("submit", function (event) {
+  function money(amount) {
+    var whole = Math.abs(amount - Math.round(amount)) < 0.001;
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: whole ? 0 : 2,
+      maximumFractionDigits: 2
+    }).format(amount);
+  }
+
+  function parseNumber(raw) {
+    var cleaned = String(raw == null ? "" : raw).replace(/[$,%\s]/g, "");
+    if (!cleaned) return null;
+    var value = Number(cleaned);
+    if (!Number.isFinite(value)) return null;
+    return value;
+  }
+
+  document.querySelectorAll("form[data-contact]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      var status = form.querySelector("[data-form-status]");
+      var button = form.querySelector("[type='submit']");
+      var original = button ? button.innerHTML : "";
+      var payload = {};
+      new FormData(form).forEach(function (value, key) {
+        payload[key] = String(value).trim();
+      });
+
+      if (form.getAttribute("data-contact") === "valuation") {
+        var bits = [
+          "Home valuation request",
+          payload.address ? "Address: " + payload.address : "",
+          payload.beds ? "Beds: " + payload.beds : "",
+          payload.baths ? "Baths: " + payload.baths : "",
+          payload.notes ? "Notes: " + payload.notes : ""
+        ].filter(Boolean);
+        payload.inquiryType = "Home Valuation";
+        payload.message = bits.join("\n");
+      }
+
+      if (!payload.message && payload.note) payload.message = payload.note;
+      if (!payload.message && payload.inquiryType === "Joining WR") {
+        payload.message = "I would like to talk about joining Western Reserve.";
+      }
+      if (!payload.inquiryType && payload.topic) payload.inquiryType = payload.topic;
+
+      if (status) {
+        status.hidden = false;
+        status.classList.remove("form-error");
+        status.textContent = "Sending…";
+      }
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending…";
+      }
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.json().catch(function () {
+            return { ok: false, error: "The form could not send just now." };
+          }).then(function (data) {
+            return { ok: response.ok && data && data.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            form.reset();
+            if (status) {
+              status.hidden = false;
+              status.classList.remove("form-error");
+              status.textContent = "Thank you. We received your note and will reply soon.";
+            }
+            return;
+          }
+          var message = (result.data && result.data.error) || "The form could not send just now. Please call (216) 767-6078 or email info@wrohio.com.";
+          if (status) {
+            status.hidden = false;
+            status.classList.add("form-error");
+            status.textContent = message;
+          }
+        })
+        .catch(function () {
+          if (status) {
+            status.hidden = false;
+            status.classList.add("form-error");
+            status.textContent = "The form could not send just now. Please call (216) 767-6078 or email info@wrohio.com.";
+          }
+        })
+        .finally(function () {
+          if (button) {
+            button.disabled = false;
+            button.innerHTML = original;
+          }
+        });
     });
+  });
+
+  var mortgage = document.querySelector("[data-mortgage]");
+  if (mortgage) {
+    var downMode = "percent";
+    mortgage.querySelectorAll("[data-down-mode]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        downMode = button.getAttribute("data-down-mode");
+        mortgage.querySelectorAll("[data-down-mode]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        renderMortgage();
+      });
+    });
+    function renderMortgage() {
+      var price = parseNumber(mortgage.price.value) || 0;
+      var downRaw = parseNumber(mortgage.down.value) || 0;
+      var rate = parseNumber(mortgage.rate.value) || 0;
+      var years = parseNumber(mortgage.term.value) || 30;
+      var tax = parseNumber(mortgage.tax.value) || 0;
+      var insurance = parseNumber(mortgage.insurance.value) || 0;
+      var hoa = parseNumber(mortgage.hoa.value) || 0;
+      var down = downMode === "percent" ? price * (downRaw / 100) : downRaw;
+      if (down > price) down = price;
+      var principal = Math.max(price - down, 0);
+      var monthlyRate = rate / 100 / 12;
+      var n = years * 12;
+      var pi = 0;
+      if (principal > 0 && n > 0) {
+        pi = monthlyRate === 0
+          ? principal / n
+          : principal * monthlyRate * Math.pow(1 + monthlyRate, n) / (Math.pow(1 + monthlyRate, n) - 1);
+      }
+      var taxM = tax / 12;
+      var insM = insurance / 12;
+      var total = pi + taxM + insM + hoa;
+      mortgage.querySelector("[data-pi]").textContent = money(pi);
+      mortgage.querySelector("[data-tax]").textContent = money(taxM);
+      mortgage.querySelector("[data-ins]").textContent = money(insM);
+      mortgage.querySelector("[data-hoa]").textContent = money(hoa);
+      mortgage.querySelector("[data-piti]").textContent = money(total);
+      mortgage.querySelector("[data-loan]").textContent = money(principal);
+    }
+    mortgage.addEventListener("input", renderMortgage);
+    mortgage.addEventListener("submit", function (event) { event.preventDefault(); });
+    renderMortgage();
   }
 
-  var gci = document.querySelector("#gci");
-  var keep = document.querySelector("#keep-amount");
-  var broker = document.querySelector("#broker-amount");
-  if (gci && keep && broker) {
-    function parseMoney(raw) {
-      var cleaned = String(raw).replace(/[$,\s]/g, "");
-      if (!cleaned) return null;
-      var pieces = cleaned.split(".");
-      if (pieces.length > 2) cleaned = pieces[0] + "." + pieces.slice(1).join("");
-      cleaned = cleaned.replace(/[^0-9.]/g, "");
-      if (!cleaned || cleaned === ".") return null;
-      var value = Number(cleaned);
-      if (!Number.isFinite(value) || value < 0) return null;
-      return Math.round(value * 100) / 100;
+  var seller = document.querySelector("[data-seller]");
+  if (seller) {
+    function renderSeller() {
+      var price = parseNumber(seller.price.value) || 0;
+      var payoff = parseNumber(seller.payoff.value) || 0;
+      var commission = parseNumber(seller.commission.value) || 0;
+      var closing = parseNumber(seller.closing.value) || 0;
+      var transfer = parseNumber(seller.transfer.value) || 0;
+      var commissionAmt = price * (commission / 100);
+      var net = price - payoff - commissionAmt - closing - transfer;
+      seller.querySelector("[data-commission-amt]").textContent = money(commissionAmt);
+      seller.querySelector("[data-net]").textContent = money(net);
     }
-    function format(amount) {
-      var whole = Math.abs(amount - Math.round(amount)) < 0.001;
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        minimumFractionDigits: whole ? 0 : 2,
-        maximumFractionDigits: 2
-      }).format(amount);
-    }
-    function render() {
-      var base = parseMoney(gci.value);
-      if (base === null) {
-        keep.textContent = "—";
-        broker.textContent = "—";
-        return;
-      }
-      var house = Math.round(base * 0.05 * 100) / 100;
-      var you = Math.round((base - house) * 100) / 100;
-      keep.textContent = format(you);
-      broker.textContent = format(house);
-    }
-    gci.addEventListener("input", render);
-    gci.addEventListener("blur", function () {
-      var amount = parseMoney(gci.value);
-      if (amount === null) return;
-      var whole = Math.abs(amount - Math.round(amount)) < 0.001;
-      gci.value = new Intl.NumberFormat("en-US", {
-        maximumFractionDigits: whole ? 0 : 2,
-        minimumFractionDigits: whole ? 0 : 2
-      }).format(amount);
+    seller.addEventListener("input", renderSeller);
+    seller.addEventListener("submit", function (event) { event.preventDefault(); });
+    renderSeller();
+  }
+
+  var join = document.querySelector("[data-join-calc]");
+  if (join) {
+    var volumeMode = "volume";
+    join.querySelectorAll("[data-volume-mode]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        volumeMode = button.getAttribute("data-volume-mode");
+        join.querySelectorAll("[data-volume-mode]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        join.querySelector("[data-volume-fields]").hidden = volumeMode !== "volume";
+        join.querySelector("[data-deal-fields]").hidden = volumeMode !== "deals";
+        renderJoin();
+      });
     });
-    render();
+    function renderJoin() {
+      var volume = parseNumber(join.querySelector("#volume").value) || 0;
+      var dealsField = volumeMode === "deals" ? join.querySelector("#deals") : join.querySelector("#dealsHint");
+      var deals = parseNumber(dealsField.value) || 0;
+      var avgPrice = parseNumber(join.querySelector("#avgPrice").value) || 0;
+      if (volumeMode === "deals") volume = deals * avgPrice;
+      var rate = (parseNumber(join.querySelector("#rate").value) || 0) / 100;
+      var split = (parseNumber(join.querySelector("#currentSplit").value) || 0) / 100;
+      var cap = parseNumber(join.querySelector("#cap").value) || 0;
+      var monthly = parseNumber(join.querySelector("#monthly").value) || 0;
+      var perDeal = parseNumber(join.querySelector("#perDeal").value) || 0;
+      var gci = volume * rate;
+      var companyDollar = gci * (1 - split);
+      if (cap > 0) companyDollar = Math.min(companyDollar, cap);
+      var currentNet = gci - companyDollar - monthly * 12 - perDeal * deals;
+      var wrNet = gci * 0.95 - 40 * deals;
+      var savings = wrNet - currentNet;
+      join.querySelector("[data-gci]").textContent = money(gci);
+      join.querySelector("[data-current-net]").textContent = money(currentNet);
+      join.querySelector("[data-wr-net]").textContent = money(wrNet);
+      join.querySelector("[data-savings]").textContent = money(savings);
+    }
+    join.addEventListener("input", renderJoin);
+    join.addEventListener("submit", function (event) { event.preventDefault(); });
+    renderJoin();
   }
 })();

@@ -1,29 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+    <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Western Reserve Real Estate</title>
-  <meta name="description" content="Contact Western Reserve Real Estate. Office in Twinsburg, serving Chagrin Falls and Northeast Ohio. Clear next steps, fast response.">
+  <meta name="description" content="Contact Western Reserve Real Estate in Twinsburg, Ohio. Call (216) 767-6078 or send a note.">
   <link rel="canonical" href="https://wrohio.com/contact.html">
   <meta name="theme-color" content="#0C2504">
   <meta property="og:site_name" content="Western Reserve Real Estate">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact | Western Reserve Real Estate">
-  <meta property="og:description" content="Contact Western Reserve Real Estate. Office in Twinsburg, serving Chagrin Falls and Northeast Ohio. Clear next steps, fast response.">
+  <meta property="og:description" content="Contact Western Reserve Real Estate in Twinsburg, Ohio. Call (216) 767-6078 or send a note.">
   <meta property="og:url" content="https://wrohio.com/contact.html">
   <meta property="og:image" content="https://wrohio.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Western Reserve Real Estate — an independent brokerage in Chagrin Falls, Twinsburg, and Northeast Ohio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact | Western Reserve Real Estate">
-  <meta name="twitter:description" content="Office in Twinsburg. Serving Chagrin Falls and Northeast Ohio. Clear next steps, fast response.">
+  <meta name="twitter:description" content="Contact Western Reserve Real Estate in Twinsburg, Ohio. Call (216) 767-6078 or send a note.">
   <meta name="twitter:image" content="https://wrohio.com/og.png">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261216">
-  <script src="/site.js?v=20261215" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261221b">
+  <script src="/site.js?v=20261221b" defer></script>
+
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +45,8 @@
         <a href="/">Home</a>
         <a href="/buy.html">Buy</a>
         <a href="/sell.html">Sell</a>
+        <a href="/communities/">Communities</a>
+        <a href="/tools.html">Tools</a>
         <a href="/about.html">About</a>
         <a href="/team.html">Team</a>
         <a href="/join.html">Join WR</a>
@@ -52,93 +54,68 @@
       </nav>
     </div>
   </header>
-
   <main id="main">
     <section class="page-hero">
       <div class="container">
         <p class="kicker">Contact</p>
         <h1>Let’s talk</h1>
-        <p class="lede">Tell me what you’re trying to accomplish — I’ll reply with clear next steps.</p>
+        <p class="lede">Tell us what you’re trying to do. We’ll reply with a clear next step.</p>
       </div>
     </section>
-
     <section class="section section-tight">
       <div class="container contact-grid">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end">
-            <div>
-              <h3>Send a note</h3>
-              <p class="helper">Fast response. Straight answers. No sales script.</p>
+          <h3>Send a note</h3>
+          <p class="helper">This form comes straight to the office. No need to open your email app.</p>
+          <form class="form" data-contact method="post" action="/api/contact">
+            <div class="hp" aria-hidden="true">
+              <label for="company">Company</label>
+              <input id="company" name="company" tabindex="-1" autocomplete="off">
             </div>
-            <a class="pill" href="mailto:info@wrohio.com">info@wrohio.com</a>
-          </div>
-          <form class="form" data-mailto="info@wrohio.com" data-subject="Message from wrohio.com" action="mailto:info@wrohio.com" method="post" enctype="text/plain">
             <div class="field">
               <label for="name">Name</label>
-              <input id="name" name="Name" autocomplete="name" placeholder="Your name" required>
+              <input id="name" name="name" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="email">Reply-to</label>
-              <input id="email" name="Reply-to" type="email" autocomplete="email" placeholder="you@email.com" required>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="field">
               <label for="phone">Phone</label>
-              <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="Optional">
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
             </div>
             <div class="field">
               <label for="type">Topic</label>
-              <select id="type" name="Topic" data-topic>
+              <select id="type" name="inquiryType" data-topic>
                 <option>Buying</option>
                 <option>Selling</option>
                 <option>Both</option>
-                <option>Investor</option>
+                <option>Home Valuation</option>
+                <option>Property Management</option>
                 <option>Joining WR</option>
                 <option>Other</option>
               </select>
             </div>
             <div class="field full">
               <label for="msg">What’s going on?</label>
-              <textarea id="msg" name="Message" placeholder="Area + timeline. If selling: address. If buying: budget + must-haves."></textarea>
+              <textarea id="msg" name="message" required placeholder="Town, timing, and what you need. If selling, include the address."></textarea>
             </div>
             <div class="actions">
               <button class="btn" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
-              <a class="btn btn-ghost" href="mailto:info@wrohio.com">Open mail app</a>
-              <p class="helper" style="margin:0">This uses your device mail client (simple + reliable for now).</p>
-              <p class="form-status" data-form-status hidden role="status">Your email app should open with this note. If it doesn’t, write us at <a href="mailto:info@wrohio.com">info@wrohio.com</a>.</p>
+              <p class="form-status" data-form-status hidden role="status"></p>
             </div>
           </form>
-          <noscript>
-            <p class="helper">Email <a href="mailto:info@wrohio.com">info@wrohio.com</a>.</p>
-          </noscript>
         </div>
-
         <aside class="panel panel-dark">
           <p class="eyebrow">Western Reserve Real Estate</p>
           <h2 style="font-size:2.2rem">Office</h2>
-          <p style="margin-top:8px">
-            9329 Ravenna Rd, Suite B<br>
-            Twinsburg, OH 44087<br>
-            Alex Shahidian — Principal Broker
-          </p>
+          <p style="margin-top:8px">9329 Ravenna Rd, Suite B<br>Twinsburg, OH 44087<br>Alex Shahidian, Principal Broker</p>
           <p style="margin-top:12px"><a href="https://maps.google.com/?q=9329+Ravenna+Rd+Suite+B+Twinsburg+OH+44087">Open in maps</a></p>
           <div class="kv">
-            <div><b>Response</b><span>Fast, clear next steps.</span></div>
-            <div><b>Best way</b><span><a href="mailto:info@wrohio.com">info@wrohio.com</a> · <a href="tel:+12167676078">(216) 767-6078</a></span></div>
-            <div><b>Buying</b><span>Offer strategy + clean execution.</span></div>
-            <div><b>Selling</b><span>Pricing + prep + launch plan.</span></div>
+            <div><b>Phone</b><span><a href="tel:+12167676078">(216) 767-6078</a></span></div>
+            <div><b>Email</b><span><a href="mailto:info@wrohio.com">info@wrohio.com</a></span></div>
           </div>
-          <p style="margin-top:16px">Chagrin Falls, Twinsburg, and the surrounding suburbs. Start with one detail: send your area + timeline. I’ll tell you the next move.</p>
         </aside>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container band-inner">
-        <div>
-          <h2>Want the fastest reply?</h2>
-          <p>Area + timeline. If selling: address. If buying: budget + must-haves.</p>
-        </div>
-        <a class="btn" href="mailto:info@wrohio.com">Send a note <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -148,12 +125,15 @@
       <div class="footer-brand">
         <img class="brand-mark" src="/logo.png" alt="" width="48" height="48">
         <p class="footer-name">Western Reserve Real Estate</p>
-        <p class="footer-tag">Chagrin Falls, Ohio · Alex Shahidian, Principal Broker</p>
+        <p class="footer-tag">Independent brokerage in Twinsburg, Ohio. Western Reserve Realty, LLC.</p>
       </div>
       <div>
         <p class="footer-label">Office</p>
-        <address>9329 Ravenna Rd, Suite B<br>Twinsburg, OH 44087</address>
-        <p class="footer-meta">Chagrin Falls, Twinsburg, and surrounding suburbs.</p>
+        <address>
+          9329 Ravenna Rd, Suite B<br>
+          Twinsburg, OH 44087
+        </address>
+        <p class="footer-meta">Twinsburg, Macedonia, Hudson, Aurora, and nearby Northeast Ohio towns.</p>
       </div>
       <div>
         <p class="footer-label">Contact</p>
@@ -162,9 +142,11 @@
         <p class="footer-meta">Alex Shahidian, Principal Broker</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="/">Home</a>
         <a href="/buy.html">Buy</a>
         <a href="/sell.html">Sell</a>
+        <a href="/communities/">Communities</a>
+        <a href="/tools.html">Tools</a>
+        <a href="/about.html">About</a>
         <a href="/team.html">Team</a>
         <a href="/join.html">Join WR</a>
         <a href="/contact.html">Contact</a>
@@ -172,7 +154,7 @@
     </div>
     <div class="container footer-base">
       <p>© 2026 Western Reserve Real Estate</p>
-      <p>Opened January 2026</p>
+      <p>Opened 2026</p>
     </div>
   </footer>
 </body>
