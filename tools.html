@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools | Western Reserve Real Estate</title>
+  <meta name="description" content="Mortgage calculator, seller net proceeds calculator, and home valuation request from Western Reserve Real Estate.">
+  <link rel="canonical" href="https://wrohio.com/tools.html">
+  <meta name="theme-color" content="#0C2504">
+  <meta property="og:site_name" content="Western Reserve Real Estate">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tools | Western Reserve Real Estate">
+  <meta property="og:description" content="Mortgage calculator, seller net proceeds calculator, and home valuation request from Western Reserve Real Estate.">
+  <meta property="og:url" content="https://wrohio.com/tools.html">
+  <meta property="og:image" content="https://wrohio.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tools | Western Reserve Real Estate">
+  <meta name="twitter:description" content="Mortgage calculator, seller net proceeds calculator, and home valuation request from Western Reserve Real Estate.">
+  <meta name="twitter:image" content="https://wrohio.com/og.png">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261221">
+  <script src="/site.js?v=20261221" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container header-bar">
+      <a class="brand" href="/" aria-label="Western Reserve Real Estate, home">
+        <img class="brand-mark" src="/logo.png" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">Western Reserve</span>
+          <span class="brand-sub">Real Estate</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav-links" id="site-nav" data-nav aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/buy.html">Buy</a>
+        <a href="/sell.html">Sell</a>
+        <a href="/communities/">Communities</a>
+        <a href="/tools.html" aria-current="page">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/team.html">Team</a>
+        <a href="/join.html">Join WR</a>
+        <a class="btn btn-small" href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Tools</p>
+        <h1>Run the numbers first.</h1>
+        <p class="lede">These calculators are estimates. Taxes, insurance, and closing costs vary by house and town. When you want a real conversation, send the address.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="mortgage">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mortgage calculator</h2>
+          <p>Estimate principal and interest, then add taxes, insurance, and HOA for a monthly PITI picture.</p>
+        </div>
+        <form class="calc" data-mortgage>
+          <div class="calc-fields">
+            <div class="field"><label for="price">Home price</label><input id="price" name="price" inputmode="decimal" value="350000"></div>
+            <div class="field">
+              <label for="down">Down payment</label>
+              <div class="mode-toggle">
+                <button type="button" data-down-mode="percent" aria-pressed="true">Percent</button>
+                <button type="button" data-down-mode="dollar" aria-pressed="false">Dollars</button>
+              </div>
+              <input id="down" name="down" inputmode="decimal" value="10">
+            </div>
+            <div class="field"><label for="rate">Interest rate %</label><input id="rate" name="rate" inputmode="decimal" value="6.5"></div>
+            <div class="field"><label for="term">Loan term (years)</label><input id="term" name="term" inputmode="decimal" value="30"></div>
+            <div class="field"><label for="tax">Yearly property tax</label><input id="tax" name="tax" inputmode="decimal" value="6000"></div>
+            <div class="field"><label for="insurance">Yearly homeowners insurance</label><input id="insurance" name="insurance" inputmode="decimal" value="1800"></div>
+            <div class="field"><label for="hoa">Monthly HOA</label><input id="hoa" name="hoa" inputmode="decimal" value="0"></div>
+          </div>
+          <div class="piti" aria-live="polite">
+            <div><span>Loan amount</span><strong data-loan>—</strong></div>
+            <div><span>Principal &amp; interest</span><strong data-pi>—</strong></div>
+            <div><span>Property tax</span><strong data-tax>—</strong></div>
+            <div><span>Insurance</span><strong data-ins>—</strong></div>
+            <div><span>HOA</span><strong data-hoa>—</strong></div>
+            <div><span>Estimated monthly PITI</span><strong data-piti>—</strong></div>
+          </div>
+          <p class="inline-note">Estimate only. Your lender’s numbers will differ.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="seller">
+      <div class="container">
+        <div class="section-head">
+          <h2>Seller net proceeds</h2>
+          <p>A rough look at what may be left after payoff, commission, and closing costs.</p>
+        </div>
+        <form class="calc" data-seller>
+          <div class="calc-fields">
+            <div class="field"><label for="salePrice">Estimated sale price</label><input id="salePrice" name="price" inputmode="decimal" value="350000"></div>
+            <div class="field"><label for="payoff">Mortgage payoff</label><input id="payoff" name="payoff" inputmode="decimal" value="180000"></div>
+            <div class="field"><label for="commission">Commission %</label><input id="commission" name="commission" inputmode="decimal" value="5"></div>
+            <div class="field"><label for="closing">Closing costs / title estimate</label><input id="closing" name="closing" inputmode="decimal" value="3500"></div>
+            <div class="field"><label for="transfer">Transfer / conveyance estimate</label><input id="transfer" name="transfer" inputmode="decimal" value="1400"></div>
+          </div>
+          <div class="piti" aria-live="polite">
+            <div><span>Commission amount</span><strong data-commission-amt>—</strong></div>
+            <div><span>Estimated net proceeds</span><strong data-net>—</strong></div>
+          </div>
+          <p class="inline-note">Estimate only. The $995 Western Reserve broker fee, if it applies to your sale, is paid by the client at closing and is not included unless you add it to closing costs.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="valuation">
+      <div class="container contact-grid">
+        <div class="card">
+          <h3>Home valuation request</h3>
+          <p class="helper">Tell us about the house. We’ll follow up. This is a conversation starter, not an appraisal.</p>
+          <form class="form" data-contact="valuation" method="post" action="/api/contact">
+            <input type="hidden" name="inquiryType" value="Home Valuation">
+            <div class="hp" aria-hidden="true"><label for="company-val">Company</label><input id="company-val" name="company" tabindex="-1" autocomplete="off"></div>
+            <div class="field full"><label for="address">Property address</label><input id="address" name="address" required></div>
+            <div class="field"><label for="beds">Beds</label><input id="beds" name="beds" inputmode="numeric"></div>
+            <div class="field"><label for="baths">Baths</label><input id="baths" name="baths" inputmode="decimal"></div>
+            <div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="Updates, condition, timing."></textarea></div>
+            <div class="field"><label for="val-name">Name</label><input id="val-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="val-email">Email</label><input id="val-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="val-phone">Phone</label><input id="val-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="actions">
+              <button class="btn" type="submit">Request a valuation</button>
+              <p class="form-status" data-form-status hidden role="status"></p>
+            </div>
+          </form>
+        </div>
+        <aside class="panel panel-dark">
+          <p class="eyebrow">Need a person?</p>
+          <h3>Call the office</h3>
+          <p style="margin-top:10px"><a href="tel:+12167676078">(216) 767-6078</a><br><a href="mailto:info@wrohio.com">info@wrohio.com</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="brand-mark" src="/logo.png" alt="" width="48" height="48">
+        <p class="footer-name">Western Reserve Real Estate</p>
+        <p class="footer-tag">Independent brokerage in Twinsburg, Ohio. Western Reserve Realty, LLC.</p>
+      </div>
+      <div>
+        <p class="footer-label">Office</p>
+        <address>
+          9329 Ravenna Rd, Suite B<br>
+          Twinsburg, OH 44087
+        </address>
+        <p class="footer-meta">Twinsburg, Macedonia, Hudson, Aurora, and nearby Northeast Ohio towns.</p>
+      </div>
+      <div>
+        <p class="footer-label">Contact</p>
+        <p><a href="tel:+12167676078">(216) 767-6078</a></p>
+        <p><a href="mailto:info@wrohio.com">info@wrohio.com</a></p>
+        <p class="footer-meta">Alex Shahidian, Principal Broker</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/buy.html">Buy</a>
+        <a href="/sell.html">Sell</a>
+        <a href="/communities/">Communities</a>
+        <a href="/tools.html">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/team.html">Team</a>
+        <a href="/join.html">Join WR</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="container footer-base">
+      <p>© 2026 Western Reserve Real Estate</p>
+      <p>Opened 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
