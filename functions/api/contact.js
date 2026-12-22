@@ -76,7 +76,7 @@ export async function onRequestPost(context) {
     "",
     "Name: " + name,
     "Email: " + email,
-    "Phone: " + (phone || "—"),
+    "Phone: " + (phone || "not provided"),
     "Inquiry type: " + inquiryType,
     address ? "Address: " + address : "",
     "",
@@ -86,7 +86,7 @@ export async function onRequestPost(context) {
   const html = "<p>New inquiry from wrohio.com</p>"
     + "<p><strong>Name:</strong> " + escapeHtml(name) + "<br>"
     + "<strong>Email:</strong> " + escapeHtml(email) + "<br>"
-    + "<strong>Phone:</strong> " + escapeHtml(phone || "—") + "<br>"
+    + "<strong>Phone:</strong> " + escapeHtml(phone || "not provided") + "<br>"
     + "<strong>Inquiry type:</strong> " + escapeHtml(inquiryType)
     + (address ? "<br><strong>Address:</strong> " + escapeHtml(address) : "")
     + "</p><p>" + escapeHtml(message).replace(/\n/g, "<br>") + "</p>";
