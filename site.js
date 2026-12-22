@@ -65,6 +65,22 @@
     }).format(amount);
   }
 
+  function moneyPlain(amount) {
+    if (!Number.isFinite(amount)) amount = 0;
+    var sign = amount < 0 ? "-" : "";
+    var abs = Math.abs(amount);
+    var whole = Math.abs(abs - Math.round(abs)) < 0.001;
+    var body = whole ? String(Math.round(abs)) : abs.toFixed(2);
+    return sign + "$" + body;
+  }
+
+  function formatPlainNumber(value) {
+    if (!Number.isFinite(value)) return "";
+    var rounded = Math.round(value * 100) / 100;
+    if (Math.abs(rounded - Math.round(rounded)) < 0.001) return String(Math.round(rounded));
+    return rounded.toFixed(2);
+  }
+
   function parseNumber(raw) {
     var cleaned = String(raw == null ? "" : raw).replace(/[$,%\s]/g, "");
     if (!cleaned) return null;
@@ -225,24 +241,42 @@
 
   var join = document.querySelector("[data-join-calc]");
   if (join) {
-    var volumeMode = "volume";
-    join.querySelectorAll("[data-volume-mode]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        volumeMode = button.getAttribute("data-volume-mode");
-        join.querySelectorAll("[data-volume-mode]").forEach(function (other) {
-          other.setAttribute("aria-pressed", other === button ? "true" : "false");
-        });
-        join.querySelector("[data-volume-fields]").hidden = volumeMode !== "volume";
-        join.querySelector("[data-deal-fields]").hidden = volumeMode !== "deals";
-        renderJoin();
-      });
-    });
+    var volumeEl = join.querySelector("#volume");
+    var dealsEl = join.querySelector("#deals");
+    var avgPriceEl = join.querySelector("#avgPrice");
+
+    function writeSyncedValue(input, value, active) {
+      if (!input || input === active) return;
+      if (value == null || !Number.isFinite(value)) return;
+      input.value = formatPlainNumber(value);
+    }
+
+    function syncJoinFields(active) {
+      var volume = parseNumber(volumeEl.value);
+      var deals = parseNumber(dealsEl.value);
+      var avgPrice = parseNumber(avgPriceEl.value);
+
+      if (active === volumeEl) {
+        if (volume != null && deals != null && deals > 0) {
+          writeSyncedValue(avgPriceEl, volume / deals, active);
+        }
+        return;
+      }
+
+      if (active === avgPriceEl || active === dealsEl) {
+        if (avgPrice != null && deals != null) {
+          writeSyncedValue(volumeEl, avgPrice * deals, active);
+          return;
+        }
+        if (active === dealsEl && avgPrice == null && volume != null && deals != null && deals > 0) {
+          writeSyncedValue(avgPriceEl, volume / deals, active);
+        }
+      }
+    }
+
     function renderJoin() {
-      var volume = parseNumber(join.querySelector("#volume").value) || 0;
-      var dealsField = volumeMode === "deals" ? join.querySelector("#deals") : join.querySelector("#dealsHint");
-      var deals = parseNumber(dealsField.value) || 0;
-      var avgPrice = parseNumber(join.querySelector("#avgPrice").value) || 0;
-      if (volumeMode === "deals") volume = deals * avgPrice;
+      var volume = parseNumber(volumeEl.value) || 0;
+      var deals = parseNumber(dealsEl.value) || 0;
       var rate = (parseNumber(join.querySelector("#rate").value) || 0) / 100;
       var split = (parseNumber(join.querySelector("#currentSplit").value) || 0) / 100;
       var cap = parseNumber(join.querySelector("#cap").value) || 0;
@@ -254,12 +288,19 @@
       var currentNet = gci - companyDollar - monthly * 12 - perDeal * deals;
       var wrNet = gci * 0.95 - 40 * deals;
       var savings = wrNet - currentNet;
-      join.querySelector("[data-gci]").textContent = money(gci);
-      join.querySelector("[data-current-net]").textContent = money(currentNet);
-      join.querySelector("[data-wr-net]").textContent = money(wrNet);
-      join.querySelector("[data-savings]").textContent = money(savings);
+      join.querySelector("[data-gci]").textContent = moneyPlain(gci);
+      join.querySelector("[data-current-net]").textContent = moneyPlain(currentNet);
+      join.querySelector("[data-wr-net]").textContent = moneyPlain(wrNet);
+      join.querySelector("[data-savings]").textContent = moneyPlain(savings);
     }
-    join.addEventListener("input", renderJoin);
+
+    join.addEventListener("input", function (event) {
+      var target = event.target;
+      if (target === volumeEl || target === dealsEl || target === avgPriceEl) {
+        syncJoinFields(target);
+      }
+      renderJoin();
+    });
     join.addEventListener("submit", function (event) { event.preventDefault(); });
     renderJoin();
   }
