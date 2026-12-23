@@ -1477,10 +1477,6 @@ main{background:var(--paper)}
 .page-twinsburg .video-frame:not(.short){
   max-width:780px;
 }
-.page-twinsburg .video-frame.short{
-  width:min(100%, 280px);
-  flex:0 0 min(100%, 280px);
-}
 .page-twinsburg .housing-stat sup{
   font-size:.55em;
   letter-spacing:0;
