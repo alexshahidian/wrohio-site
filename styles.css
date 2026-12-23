@@ -1274,11 +1274,46 @@ main{background:var(--paper)}
   letter-spacing:-.03em;
   margin-top:6px;
 }
+.compare-card,
+.savings{
+  min-width:0;
+}
+.join-money{
+  display:block;
+  font-family:var(--font-brand);
+  font-weight:400;
+  font-variant-numeric:tabular-nums lining-nums;
+  letter-spacing:.03em;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  max-width:100%;
+}
+.compare-card strong.join-money{
+  font-size:clamp(1.55rem, 4.4vw, 2.35rem);
+  letter-spacing:.03em;
+  margin-top:6px;
+}
+.inline-note strong.join-money{
+  display:inline;
+  font-size:1.15em;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.savings strong.join-money{
+  font-size:clamp(1.7rem, 4.6vw, 2.15rem);
+  letter-spacing:.03em;
+  margin-top:6px;
+}
 .savings{
   margin-top:16px;
   padding:16px 18px;
   border-radius:16px;
   background:rgba(12,37,4,.06);
+}
+.calc-sync-note{
+  margin-top:0;
+  margin-bottom:4px;
 }
 .calc-fields{
   display:grid;
