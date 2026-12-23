@@ -1,25 +1,13 @@
-import {
-  readCookieMap,
-  searchTwinsburgListings,
-  sessionCookie
-} from "../_matrix.js";
+import { twinsburgSearchFormHtml } from "../_matrix.js";
 
-export async function onRequestGet(context) {
-  const cookieMap = readCookieMap(context.request);
+export async function onRequestGet() {
   try {
-    const result = await searchTwinsburgListings(cookieMap);
-    if (!result.html || result.html.indexOf("Twinsburg, Ohio 44087") === -1) {
-      return new Response("Twinsburg listings could not be loaded just now.", {
-        status: 502,
-        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
-      });
-    }
-    return new Response(result.html, {
+    const html = await twinsburgSearchFormHtml();
+    return new Response(html, {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "no-store",
-        "Set-Cookie": sessionCookie(cookieMap, context.request)
+        "Cache-Control": "no-store"
       }
     });
   } catch (error) {
