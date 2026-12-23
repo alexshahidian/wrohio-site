@@ -85,6 +85,65 @@ async function matrixFetchFollow(url) {
   throw new Error("Matrix redirected too many times.");
 }
 
+const GENERAL_IDX = "90b72dc8";
+
+const COMMUNITY_SEARCHES = {
+  macedonia: { label: "Macedonia", city: "5387" },
+  "cuyahoga-falls": { label: "Cuyahoga Falls", city: "4766" },
+  hudson: { label: "Hudson", city: "5169" },
+  "chagrin-falls": { label: "Chagrin Falls", city: "4635", zip: "44022" },
+  "bainbridge-township": { label: "Bainbridge Township", township: "Bainbridge Twp" },
+  aurora: { label: "Aurora", city: "4368" },
+  solon: { label: "Solon", city: "6099" }
+};
+
+function formAction(html) {
+  const match = html.match(/<form\b[^>]*action\s*=\s*("([^"]*)"|'([^']*)')/i);
+  if (!match) throw new Error("Matrix search form action was missing.");
+  const action = decodeAttr(match[2] != null ? match[2] : match[3]);
+  if (action.startsWith("https://now.mlsmatrix.com/")) return action;
+  if (action.startsWith("/")) return MATRIX_ORIGIN + action;
+  throw new Error("Matrix search form action was not on the Matrix host.");
+}
+
+export async function communitySearchFormHtml(slug) {
+  const search = COMMUNITY_SEARCHES[slug];
+  if (!search) throw new Error("Unknown community search.");
+  const start = await matrixFetchFollow(MATRIX_ORIGIN + "/Matrix/public/IDX.aspx?idx=" + GENERAL_IDX);
+  const searchHtml = await start.text();
+  const fields = extractFormFields(searchHtml).filter(([name, value]) => {
+    if (name === "Fm100_Ctrl108_LB") return value === "108";
+    if (name === "Fm100_Ctrl111_LB") return false;
+    if (name === "Fm100_Ctrl60_DictionaryLookup") return false;
+    if (name === "Fm100_Ctrl639_DictionaryLookup") return false;
+    return true;
+  });
+  if (!fields.some(([name, value]) => name === "Fm100_Ctrl108_LB" && value === "108")) {
+    fields.push(["Fm100_Ctrl108_LB", "108"]);
+  }
+  if (search.city) fields.push(["Fm100_Ctrl111_LB", search.city]);
+  if (search.zip) fields.push(["Fm100_Ctrl60_DictionaryLookup", search.zip]);
+  if (search.township) fields.push(["Fm100_Ctrl639_DictionaryLookup", search.township]);
+  fields.push(["m_btnSearch", "Search"]);
+  if (!fields.some(([name]) => name === "__VIEWSTATE")) {
+    throw new Error("Matrix search form was incomplete.");
+  }
+  const action = formAction(searchHtml);
+  const inputs = fields
+    .map(([name, value]) => '<input type="hidden" name="' + escapeHtml(name) + '" value="' + escapeHtml(value) + '">')
+    .join("");
+  const formId = slug + "-search";
+  return (
+    "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + escapeHtml(search.label) + " homes for sale</title></head><body>" +
+    "<form id=\"" + formId + "\" method=\"post\" action=\"" + escapeHtml(action) + "\">" +
+    inputs +
+    "<button type=\"submit\">Show " + escapeHtml(search.label) + " homes</button>" +
+    "</form>" +
+    "<script>document.getElementById(\"" + formId + "\").submit();</script>" +
+    "</body></html>"
+  );
+}
+
 export async function twinsburgSearchFormHtml() {
   const start = await matrixFetchFollow(MATRIX_ORIGIN + "/Matrix/public/IDX.aspx?idx=" + IDX);
   const searchHtml = await start.text();

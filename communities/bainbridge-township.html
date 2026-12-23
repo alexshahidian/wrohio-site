@@ -21,11 +21,11 @@
   <meta name="twitter:image" content="https://wrohio.com/og.png">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261223b">
+  <link rel="stylesheet" href="/styles.css?v=20261223f">
   <script src="/site.js?v=20261223b" defer></script>
 
 </head>
-<body>
+<body class="page-community">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" data-header>
     <div class="container header-bar">
@@ -63,20 +63,11 @@
         <p class="lede">Bainbridge Township is a Geauga County community east of Chagrin Falls, with more space between houses and a mix of older roads and newer neighborhoods.</p>
         <div class="cta-row">
           <a class="btn" href="#inquire">Ask about Bainbridge Township</a>
-          <a class="btn btn-ghost" href="/tools.html#valuation">Home valuation</a>
+          <a class="btn btn-ghost" href="#housing">Housing snapshot</a>
         </div>
       </div>
     </section>
-    <section class="section section-tight">
-      <div class="container"><div class="prose">
-        
-          <p>Bainbridge sits next to Chagrin Falls, Auburn, and Aurora. Daily life often runs through Chagrin Falls for errands, then back out to quieter township roads.</p>
-          <p>Buyers look here when they want Geauga County, a bit more land, and a residential setting that still reaches the east side and the Route 422 corridor. Kenston schools serve the township.</p>
-          <p>A Western Reserve video episode on Bainbridge Township is coming soon.</p>
-        
-      </div></div>
-    </section>
-    <section class="section">
+    <section class="section section-tight" id="watch">
       <div class="container">
         <div class="section-head">
           <h2>Watch Bainbridge Township</h2>
@@ -85,7 +76,47 @@
         <p class="lede">The Bainbridge Township episode is coming soon. Follow the channel for the next Northeast Ohio town film.</p><div class="cta-row"><a class="btn" href="https://www.youtube.com/@WesternReserveRealEstate">Western Reserve on YouTube</a></div>
       </div>
     </section>
-    
+    <section class="section" id="housing">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Housing snapshot</p>
+          <h2>Bainbridge Township housing, with the source named.</h2>
+          <p>Western Reserve Real Estate uses published public records for this page. Each figure below names the source and the period it covers.</p>
+        </div>
+        <div class="housing-stats">
+          <article class="housing-stat">
+            <b>5,294</b>
+            <span>Housing units in Bainbridge township</span>
+            <p>U.S. Census Bureau, American Community Survey 2020 to 2024 five year estimates, table B25001. Margin of error 236. Released January 29, 2026.</p>
+          </article>
+          <article class="housing-stat">
+            <b>$540,000<sup>*</sup></b>
+            <span>Median sale price</span>
+            <p>Geauga County Auditor parcel records. Valid house sales in Bainbridge Township, November 2025 through October 2026. Average sale price for the same sales was $607,901.</p>
+          </article>
+          <article class="housing-stat">
+            <b>183<sup>*</sup></b>
+            <span>House sales in the last 12 months</span>
+            <p>Geauga County Auditor parcel records. Bainbridge Township house sales with a recorded price of $10,000 or more, November 2025 through October 2026. The public parcel layer stores the most recent sale on each parcel.</p>
+          </article>
+          <article class="housing-stat">
+            <b>52.6%<sup>**</sup></b>
+            <span>Change over the past 5 years</span>
+            <p>FHFA House Price Index for ZIP code 44023, calendar years 2020 to 2025. This is a recorded index change, not a forecast. Annual file last updated March 31, 2026.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tight" id="listings">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Homes for sale</p>
+        </div>
+        <div class="listings-feed">
+          <iframe src="/api/community-listings?city=bainbridge-township" width="100%" height="100%" frameborder="0" marginwidth="0" marginheight="0" title="Bainbridge Township homes for sale"></iframe>
+        </div>
+      </div>
+    </section>
     <section class="section" id="inquire">
       <div class="container contact-grid">
         <div class="card">
@@ -135,6 +166,15 @@
         <div class="other-towns"><a href="/communities/twinsburg">Twinsburg</a><a href="/communities/macedonia">Macedonia</a><a href="/communities/cuyahoga-falls">Cuyahoga Falls</a><a href="/communities/hudson">Hudson</a><a href="/communities/chagrin-falls">Chagrin Falls</a><a href="/communities/aurora">Aurora</a><a href="/communities/solon">Solon</a></div>
       </div>
     </section>
+    <section class="section section-tight" id="sources">
+      <div class="container">
+        <div class="housing-notes">
+          <p>* Sale price and sales counts come from the Geauga County Auditor public parcel layer. House sales are parcels coded as a single family dwelling, including unplatted single family parcels, a two family dwelling, a condominium, or other residential structure. The sales count uses records with a price of $10,000 or more. The median and average use sales the county marked valid. The layer stores the most recent sale on each parcel, so a parcel sold twice in the window is counted once.</p>
+          <p>** The five year figure is the FHFA all transactions index for ZIP code 44023. Most Bainbridge Township parcels use that ZIP, and the ZIP also covers some nearby addresses, so it is not identical to the township boundary. FHFA labels this ZIP index developmental. It uses repeat sales and refinance appraisals on mortgages purchased or guaranteed by Fannie Mae and Freddie Mac.</p>
+          <p class="housing-sources">Sources: <a href="https://data.census.gov/table/ACSDT5Y2024.B25001?g=060XX00US3905503590">Census Bureau table B25001</a>, <a href="https://gcgis.geauga.oh.gov/parcel/rest/services/AzureParcels/Parcels/FeatureServer/0">Geauga County Auditor parcels</a>, and <a href="https://www.fhfa.gov/data/hpi/datasets">FHFA House Price Index datasets</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -174,5 +214,28 @@
       <p>Opened 2026</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      if (window.location.hash) return;
+      var holdTop = true;
+      function release() { holdTop = false; }
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (type) {
+        window.addEventListener(type, release, { passive: true, once: true });
+      });
+      function keepTop() {
+        if (holdTop && window.scrollY !== 0) window.scrollTo(0, 0);
+      }
+      window.addEventListener("scroll", keepTop, { passive: true });
+      var feed = document.querySelector("#listings iframe");
+      if (feed) {
+        feed.addEventListener("load", function () {
+          keepTop();
+          window.setTimeout(keepTop, 100);
+          window.setTimeout(keepTop, 500);
+        });
+      }
+      window.setTimeout(release, 5000);
+    })();
+  </script>
 </body>
 </html>
