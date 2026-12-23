@@ -1472,3 +1472,29 @@ main{background:var(--paper)}
 @media (max-width:800px){
   .housing-stats{grid-template-columns:1fr}
 }
+
+/* Twinsburg community page only */
+.page-twinsburg .video-frame:not(.short){
+  max-width:780px;
+}
+.page-twinsburg .housing-stat sup{
+  font-size:.55em;
+  letter-spacing:0;
+  margin-left:.08em;
+}
+.page-twinsburg #sources .housing-notes{
+  margin-top:0;
+}
+
+/* Other community pages, same layout as Twinsburg */
+.page-community .video-frame:not(.short){
+  max-width:780px;
+}
+.page-community .housing-stat sup{
+  font-size:.55em;
+  letter-spacing:0;
+  margin-left:.08em;
+}
+.page-community #sources .housing-notes{
+  margin-top:0;
+}
