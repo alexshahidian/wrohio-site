@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://wrohio.com/og.png">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261223c">
+  <link rel="stylesheet" href="/styles.css?v=20261223d">
   <script src="/site.js?v=20261223b" defer></script>
 
 </head>
@@ -214,5 +214,28 @@
       <p>Opened 2026</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      if (window.location.hash) return;
+      var holdTop = true;
+      function release() { holdTop = false; }
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (type) {
+        window.addEventListener(type, release, { passive: true, once: true });
+      });
+      function keepTop() {
+        if (holdTop && window.scrollY !== 0) window.scrollTo(0, 0);
+      }
+      window.addEventListener("scroll", keepTop, { passive: true });
+      var feed = document.querySelector("#listings iframe");
+      if (feed) {
+        feed.addEventListener("load", function () {
+          keepTop();
+          window.setTimeout(keepTop, 100);
+          window.setTimeout(keepTop, 500);
+        });
+      }
+      window.setTimeout(release, 5000);
+    })();
+  </script>
 </body>
 </html>
