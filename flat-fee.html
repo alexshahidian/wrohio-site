@@ -1,693 +1,1267 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Flat Fee Home Selling by WR Western Reserve Real Estate (Western Reserve Realty LLC). Professional guidance, full MLS exposure and the tools to sell your own home for one upfront fee of $1,295.">
-<meta name="theme-color" content="#0f3d32">
-<link rel="icon" href="/favicon.png" type="image/png">
-<title>Flat Fee Home Selling | WR Western Reserve Real Estate</title>
-<style>
-:root{
-  --ink:#12261f;--green:#0f5a43;--green-dark:#0a3f2f;--deep:#0d2f26;
-  --mint:#e3f3e8;--mint-2:#f1f8f3;--paper:#f8f6f1;--card:#ffffff;
-  --line:#dde5df;--line-strong:#c3d2c8;--sub:#4c5f57;--gold:#b8893b;--gold-soft:#f6ecd9;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --radius:18px;--shadow:0 18px 50px rgba(18,38,31,.10);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%}
-a{color:var(--green);text-underline-offset:3px}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 16px;border-radius:8px;z-index:100}
-.skip:focus{left:12px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Flat Fee Home Selling by Western Reserve Real Estate (Western Reserve Realty LLC). Professional guidance, full MLS exposure and the tools to sell your own home for one upfront fee of $1,295.">
+  <meta name="theme-color" content="#0C2504">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261223b">
+  <script src="/site.js?v=20261223b" defer></script>
+  <title>Flat Fee Home Selling | Western Reserve Real Estate</title>
+  <style>
+    /* Page-only layout. Shared brand tokens, type, header, and footer come from styles.css. */
+    .page-flat-fee{background:var(--paper)}
+    .page-flat-fee .site-header .brand,
+    .page-flat-fee .site-header .brand-text,
+    .page-flat-fee .site-header .brand-name,
+    .page-flat-fee .site-header .brand-sub,
+    .page-flat-fee .nav-links a,
+    .page-flat-fee .btn,
+    .page-flat-fee .ff-cta{
+      white-space:nowrap;
+    }
+    .page-flat-fee .brand{flex:0 0 auto}
+    .page-flat-fee .nav-links{flex:0 1 auto;flex-wrap:nowrap}
+    .page-flat-fee .header-bar{gap:16px}
+    .page-flat-fee [id]{scroll-margin-top:calc(var(--header) + 18px)}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--green);border-radius:999px;padding:13px 24px;font-weight:700;font-size:16px;background:var(--green);color:#fff;text-decoration:none;transition:background .15s,transform .15s,box-shadow .15s;line-height:1.2}
-.btn:hover{background:var(--green-dark);border-color:var(--green-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,90,67,.22)}
-.btn.ghost{background:transparent;color:var(--green)}
-.btn.ghost:hover{background:var(--mint);color:var(--green-dark)}
-.btn.light{background:#fff;color:var(--green-dark);border-color:#fff}
-.btn.light:hover{background:var(--mint)}
-.btn.small{padding:9px 18px;font-size:15px}
+    /* Keep the in-page nav on one line through laptop widths. */
+    @media (min-width:1024px){
+      .page-flat-fee .nav-toggle{display:none !important}
+      .page-flat-fee .nav-links{
+        display:flex !important;
+        position:static;
+        inset:auto;
+        background:transparent;
+        color:inherit;
+        flex-direction:row;
+        align-items:center;
+        gap:2px;
+        padding:0;
+        overflow:visible;
+        z-index:auto;
+      }
+      .page-flat-fee .nav-links a{
+        font-family:var(--font-sans);
+        font-size:.9rem;
+        font-weight:500;
+        letter-spacing:.01em;
+        padding:8px 9px;
+        border-radius:999px;
+        color:var(--ink);
+        background:none;
+      }
+      .page-flat-fee .nav-links a:hover{background:rgba(12,37,4,.06);opacity:1}
+      .page-flat-fee .nav-links a.btn,
+      .page-flat-fee .nav-links a.btn-small{
+        margin-top:0;
+        font-family:var(--font-sans);
+        font-size:.9rem;
+        font-weight:500;
+        letter-spacing:.01em;
+        line-height:1;
+        padding:10px 14px;
+        border-radius:999px;
+        background:var(--forest);
+        color:var(--cream);
+        border:1px solid var(--forest);
+      }
+      .page-flat-fee.has-dark-hero .site-header:not(.is-scrolled) .nav-links a:not(.btn){color:var(--cream)}
+      .page-flat-fee.has-dark-hero .site-header:not(.is-scrolled) .nav-links a:not(.btn):hover{background:rgba(243,239,230,.1)}
+      .page-flat-fee.has-dark-hero .site-header:not(.is-scrolled) .nav-links a.btn{
+        background:var(--cream);
+        color:var(--forest);
+        border-color:var(--cream);
+      }
+      .page-flat-fee .site-header.is-scrolled .nav-links a:not(.btn){color:var(--ink)}
+      .page-flat-fee .site-header.is-scrolled .nav-links a.btn{
+        background:var(--forest);
+        color:var(--cream);
+        border-color:var(--forest);
+      }
+    }
+    @media (max-width:1023px){
+      .page-flat-fee .nav-toggle{display:inline-flex}
+      .page-flat-fee .nav-links{
+        display:none;
+        position:fixed;
+        inset:var(--header) 0 0 0;
+        background:var(--forest);
+        color:var(--cream);
+        flex-direction:column;
+        align-items:flex-start;
+        gap:2px;
+        padding:22px 22px 40px;
+        overflow:auto;
+        z-index:35;
+      }
+      .page-flat-fee .nav-links.is-open{display:flex}
+      .page-flat-fee .nav-links a{
+        color:var(--cream);
+        font-family:var(--font-brand);
+        font-size:2.05rem;
+        font-weight:400;
+        letter-spacing:-.02em;
+        padding:6px 0;
+        border-radius:0;
+        background:none;
+        white-space:nowrap;
+      }
+      .page-flat-fee .nav-links a:hover{background:none;opacity:.72}
+      .page-flat-fee .nav-links .btn{
+        margin-top:18px;
+        font-family:var(--font-sans);
+        font-size:1rem;
+        font-weight:500;
+        letter-spacing:0;
+        line-height:1;
+        padding:14px 22px;
+        border-radius:999px;
+        background:var(--cream);
+        color:var(--forest);
+        border:1px solid var(--cream);
+      }
+    }
 
-/* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(248,246,241,.92);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.mark{flex:none;width:42px;height:42px;border-radius:11px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.5px}
-.brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-text strong{font-size:17px;letter-spacing:-.2px}
-.brand-text small{font-size:12.5px;color:var(--green);font-weight:650;letter-spacing:.3px}
-.nav-links{display:flex;gap:26px;font-size:15px;font-weight:600}
-.nav-links a{color:var(--sub);text-decoration:none}
-.nav-links a:hover{color:var(--green)}
+    /* Hero */
+    .page-flat-fee .hero{
+      min-height:0;
+      padding:28px 0 56px;
+      overflow:visible;
+    }
+    .page-flat-fee .hero-stage{
+      display:block;
+      padding:12px 0 0;
+      align-items:stretch;
+    }
+    .ff-hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);
+      gap:36px 48px;
+      align-items:start;
+    }
+    .page-flat-fee .hero-copy{max-width:none}
+    .page-flat-fee .hero h1{
+      max-width:11.5em;
+      font-size:clamp(2.55rem, 3.4vw + 1rem, 4.35rem);
+    }
+    .ff-quote{
+      margin:22px 0 0;
+      max-width:38ch;
+      font-family:var(--font-brand);
+      font-size:clamp(1.2rem, 1.4vw, 1.45rem);
+      line-height:1.35;
+      letter-spacing:-.02em;
+      color:rgba(243,239,230,.92);
+    }
+    .page-flat-fee .hero .lede{max-width:46ch}
+    .ff-price{
+      display:flex;
+      align-items:baseline;
+      gap:14px;
+      margin-top:26px;
+    }
+    .ff-price b{
+      font-family:var(--font-brand);
+      font-weight:400;
+      font-size:clamp(2.1rem, 3vw, 2.7rem);
+      letter-spacing:-.03em;
+      line-height:1;
+    }
+    .ff-price span{
+      color:rgba(243,239,230,.74);
+      font-size:.95rem;
+      line-height:1.4;
+      max-width:22ch;
+    }
+    .ff-points{
+      list-style:none;
+      margin:22px 0 0;
+      padding:0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 18px;
+      color:rgba(243,239,230,.78);
+      font-size:.92rem;
+    }
+    .ff-points li{display:flex;align-items:center;gap:8px}
+    .ff-points li::before{
+      content:"";
+      width:6px;height:6px;
+      border-radius:50%;
+      background:var(--moss);
+      flex:0 0 auto;
+    }
 
-/* Hero */
-.hero{padding:56px 0 64px;background:radial-gradient(900px 420px at 0% 0%,#eaf4ec 0%,rgba(234,244,236,0) 70%)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:52px;align-items:start}
-.eyebrow{display:inline-block;font-size:13px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 16px}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5.2vw,68px);line-height:1.04;letter-spacing:-1.4px;margin:0 0 22px}
-h1 em{font-style:italic;color:var(--green)}
-.broker-note{margin:0 0 22px;padding:16px 20px;border-left:4px solid var(--gold);background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--ink);box-shadow:0 6px 20px rgba(18,38,31,.05)}
-.lead{font-size:18.5px;color:var(--sub);margin:0 0 26px;max-width:540px}
-.price-row{display:flex;align-items:center;gap:14px;margin:0 0 24px}
-.price-row strong{font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-1px}
-.price-row span{font-size:14.5px;color:var(--sub);line-height:1.35}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-points{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px;color:var(--sub)}
-.hero-points li{display:flex;align-items:center;gap:7px}
-.tick{flex:none;width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--green);display:inline-grid;place-items:center;font-size:12px;font-weight:800}
+    /* Calculator */
+    .ff-calc{
+      background:var(--white);
+      color:var(--ink);
+      border:1px solid rgba(243,239,230,.18);
+      border-radius:22px;
+      padding:22px 22px 20px;
+      box-shadow:0 24px 60px rgba(0,0,0,.22);
+      min-width:0;
+    }
+    .ff-calc h2{
+      font-size:clamp(1.7rem, 2vw, 2.05rem);
+      margin:0 0 6px;
+    }
+    .ff-calc .calc-sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .ff-calc .field{margin:0 0 14px}
+    .ff-calc .field label,
+    .ff-calc .label{
+      font-size:.82rem;
+      font-weight:600;
+      letter-spacing:.02em;
+      color:var(--ink);
+    }
+    .ff-money input{
+      width:100%;
+      border:1px solid var(--line-strong);
+      background:var(--paper);
+      border-radius:12px;
+      padding:11px 12px;
+      font-family:var(--font-brand);
+      font-size:1.7rem;
+      letter-spacing:-.03em;
+      outline:none;
+    }
+    .ff-money input:focus{
+      border-color:var(--forest);
+      box-shadow:0 0 0 4px rgba(12,37,4,.12);
+      background:#fff;
+    }
+    .ff-calc input[type=range]{
+      width:100%;
+      accent-color:var(--forest);
+      cursor:pointer;
+      display:block;
+      margin:12px 0 2px;
+      height:28px;
+    }
+    .ff-minmax{
+      display:flex;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:.8rem;
+    }
+    .ff-hint,.ff-fine{
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.45;
+    }
+    .ff-hint{font-weight:400}
+    .ff-fine{margin:12px 0 0}
+    .ff-seg{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:8px;
+    }
+    .ff-seg button{
+      flex:1 1 72px;
+      background:transparent;
+      border:1px solid var(--line-strong);
+      color:var(--ink);
+      font-size:.92rem;
+      font-weight:500;
+      padding:9px 12px;
+      border-radius:999px;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .ff-seg button:hover{border-color:var(--forest)}
+    .ff-seg button[aria-pressed="true"]{
+      background:var(--forest);
+      border-color:var(--forest);
+      color:var(--cream);
+    }
+    .ff-custom{
+      flex:1 1 108px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      min-width:0;
+    }
+    .ff-custom input{
+      width:100%;
+      min-width:0;
+      border:1px solid var(--line-strong);
+      border-radius:12px;
+      padding:9px 10px;
+      font-size:.95rem;
+      background:var(--white);
+    }
+    .ff-save{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin:4px 0 16px;
+      padding:16px 18px;
+      border-radius:16px;
+      background:rgba(12,37,4,.06);
+    }
+    .ff-save .lbl{
+      display:block;
+      font-size:.75rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+    .ff-save strong{
+      display:block;
+      font-family:var(--font-brand);
+      font-weight:400;
+      font-size:clamp(2rem, 3.4vw, 2.55rem);
+      letter-spacing:-.03em;
+      line-height:1;
+      color:var(--forest);
+      font-variant-numeric:lining-nums;
+    }
+    .ff-pill{
+      background:var(--forest);
+      color:var(--cream);
+      font-weight:500;
+      font-size:.82rem;
+      padding:7px 12px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .ff-bars{display:grid;gap:12px}
+    .ff-barlabel{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:.9rem;
+      margin-bottom:5px;
+    }
+    .ff-barlabel strong{font-variant-numeric:tabular-nums;font-weight:600}
+    .ff-track{
+      height:8px;
+      background:var(--cream-deep);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .ff-fill{
+      height:100%;
+      border-radius:999px;
+      background:#8a9780;
+      transition:width .35s var(--ease);
+    }
+    .ff-fill.ours{background:var(--forest)}
 
-/* Calculator */
-.calc{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px;min-width:0}
-.calc h2{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 4px;letter-spacing:-.4px}
-.calc .calc-sub{font-size:15px;color:var(--sub);margin:0 0 20px}
-.field{margin:0 0 18px}
-.field label,.label{display:block;font-size:14.5px;font-weight:700;margin-bottom:7px}
-.hint{font-weight:500;color:var(--sub);font-size:13px}
-.money{position:relative}
-.money input{width:100%;border:1.5px solid var(--line-strong);background:#fbfcfa;border-radius:10px;padding:11px 14px;font-size:22px;font-weight:750}
-.money input:focus{border-color:var(--green)}
-input[type=range]{width:100%;accent-color:var(--green);cursor:pointer;display:block;margin:14px 0 4px;height:28px}
-.minmax{display:flex;justify-content:space-between;color:var(--sub);font-size:12.5px}
-.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.seg button{flex:1 1 90px;background:#f4f7f4;border:1.5px solid var(--line-strong);color:var(--ink);font-size:15px;font-weight:650;padding:9px 12px;border-radius:10px;white-space:nowrap}
-.seg button:hover{border-color:var(--green)}
-.seg button[aria-pressed="true"]{background:var(--mint);border-color:var(--green);color:var(--green-dark)}
-.seg .custom-wrap{flex:1 1 110px;display:flex;align-items:center;gap:6px}
-.seg input[type=number]{width:100%;min-width:0;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 10px;font-size:15px;background:#fff}
-.savings{background:linear-gradient(135deg,#e6f6ea,#f3faf4);border:1px solid #cfe8d6;margin:6px 0 18px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.savings .lbl{display:block;font-size:14px;font-weight:700;color:var(--green-dark)}
-.savings strong{font-family:var(--serif);font-size:40px;line-height:1.05;letter-spacing:-1px;color:var(--green-dark)}
-.pill{background:var(--green);color:#fff;font-weight:750;font-size:14px;padding:6px 13px;border-radius:999px;white-space:nowrap}
-.bars{display:grid;gap:14px}
-.barlabel{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:5px}
-.barlabel strong{font-variant-numeric:tabular-nums}
-.track{height:14px;background:#eef1ee;border-radius:999px;overflow:hidden}
-.fill{height:100%;border-radius:999px;background:#9aa9a1;transition:width .35s ease}
-.fill.ours{background:var(--green)}
-.fine{font-size:13px;color:var(--sub);margin:14px 0 0;line-height:1.5}
+    .ff-disclose{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .ff-disclose-btn{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:transparent;
+      border:1px solid var(--line-strong);
+      color:var(--forest);
+      border-radius:12px;
+      padding:11px 14px;
+      font-weight:500;
+      text-align:left;
+      cursor:pointer;
+    }
+    .ff-disclose-btn:hover{background:rgba(12,37,4,.04)}
+    .ff-disclose-btn .chev{transition:transform .2s var(--ease);font-size:1rem;line-height:1}
+    .ff-disclose-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+    .ff-net{padding-top:16px}
+    .ff-net-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .ff-net-grid .full{grid-column:1 / -1}
+    .ff-plain{
+      width:100%;
+      border:1px solid var(--line-strong);
+      background:var(--white);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:1rem;
+    }
+    .ff-net-results{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:14px;
+    }
+    .ff-net-card{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 14px;
+      background:var(--paper);
+    }
+    .ff-net-card.ours{
+      background:var(--forest);
+      border-color:var(--forest);
+      color:var(--cream);
+    }
+    .ff-net-card span{
+      display:block;
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .ff-net-card.ours span{color:rgba(243,239,230,.74)}
+    .ff-net-card strong{
+      display:block;
+      font-family:var(--font-brand);
+      font-weight:400;
+      font-size:1.55rem;
+      letter-spacing:-.03em;
+      margin-top:4px;
+    }
+    .ff-net-diff{
+      margin:12px 0 0;
+      font-weight:550;
+      color:var(--forest);
+    }
+    .ff-fee{
+      margin-top:16px;
+      background:var(--cream);
+      border-radius:14px;
+      padding:14px 16px;
+      font-size:.9rem;
+    }
+    .ff-fee dl{
+      margin:0;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:6px 12px;
+    }
+    .ff-fee dt{color:var(--muted)}
+    .ff-fee dd{
+      margin:0;
+      font-weight:600;
+      text-align:right;
+      font-variant-numeric:tabular-nums;
+    }
+    .ff-fee .total{
+      border-top:1px solid var(--line);
+      padding-top:8px;
+      margin-top:4px;
+      color:var(--ink);
+      font-weight:650;
+    }
+    .ff-fee p{margin:8px 0 0;color:var(--muted);font-size:.84rem}
 
-/* Net proceeds toggle */
-.disclose{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-.disclose-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--mint-2);border:1.5px dashed var(--line-strong);color:var(--green-dark);border-radius:12px;padding:12px 16px;font-weight:700;text-align:left}
-.disclose-btn:hover{border-color:var(--green)}
-.disclose-btn .chev{transition:transform .2s;font-size:18px;line-height:1}
-.disclose-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.net-panel{padding-top:18px}
-.net-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.net-grid .full{grid-column:1/-1}
-.plain-input{width:100%;border:1.5px solid var(--line-strong);background:#fbfcfa;border-radius:10px;padding:10px 12px;font-size:17px;font-weight:650}
-.net-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.net-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcfa}
-.net-card.ours{border-color:var(--green);background:var(--mint-2)}
-.net-card span{display:block;font-size:13.5px;color:var(--sub);font-weight:650}
-.net-card strong{display:block;font-family:var(--serif);font-size:28px;letter-spacing:-.5px;margin-top:2px}
-.net-diff{margin:12px 0 0;font-weight:700;color:var(--green-dark)}
-.fee-box{margin-top:18px;background:var(--gold-soft);border-radius:12px;padding:14px 16px;font-size:14px}
-.fee-box dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
-.fee-box dt{color:#4a3a1c}
-.fee-box dd{margin:0;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
-.fee-box .total{border-top:1px solid #e2cfaa;padding-top:6px;margin-top:4px;font-weight:800}
-.fee-box p{margin:8px 0 0;color:#4a3a1c;font-size:13px}
+    /* Trust strip */
+    .ff-trust{
+      background:var(--cream);
+      border-bottom:1px solid var(--line);
+    }
+    .ff-trust .container{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+    }
+    .ff-trust article{padding:22px 20px 22px 0}
+    .ff-trust article + article{
+      padding-left:20px;
+      border-left:1px solid var(--line);
+    }
+    .ff-trust b{
+      display:block;
+      font-family:var(--font-brand);
+      font-weight:400;
+      font-size:1.35rem;
+      letter-spacing:-.02em;
+    }
+    .ff-trust span{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:.92rem;
+    }
 
-/* Trust band */
-.band{background:var(--deep);color:#fff}
-.band-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:26px;padding-bottom:26px}
-.band-item{display:flex;gap:12px;align-items:flex-start}
-.band-item .tick{background:rgba(255,255,255,.14);color:#bfe8cf;margin-top:3px}
-.band-item strong{display:block;font-size:16px}
-.band-item small{display:block;color:#c9dbd2;font-size:14px}
+    /* Included */
+    .ff-groups{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      align-items:start;
+    }
+    .ff-group h3{margin-bottom:6px}
+    .ff-group .group-sub{color:var(--muted);margin:0 0 8px;font-size:.95rem}
+    .ff-deliver{
+      list-style:none;
+      margin:8px 0 0;
+      padding:0;
+    }
+    .ff-deliver li{
+      display:grid;
+      grid-template-columns:28px 1fr;
+      gap:10px;
+      padding:12px 0;
+      border-top:1px solid var(--line);
+    }
+    .ff-deliver .num{
+      font-family:var(--font-brand);
+      color:var(--forest);
+      font-size:1.15rem;
+      line-height:1.2;
+    }
+    .ff-deliver strong{display:block;font-weight:600;font-size:.98rem;line-height:1.35}
+    .ff-deliver small{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
 
-/* Sections */
-.section{padding:84px 0}
-.section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.section-head{max-width:720px;margin:0 0 40px}
-.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.8vw,46px);line-height:1.12;letter-spacing:-.8px;margin:0 0 14px}
-.section-head p{color:var(--sub);font-size:18px;margin:0}
+    /* Scope */
+    .ff-scope{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .ff-boundary{
+      margin-top:18px;
+      color:var(--muted);
+      max-width:72ch;
+    }
+    .ff-boundary strong{color:var(--ink);font-weight:600}
+    .ff-upgrade{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:20px;
+      align-items:center;
+    }
+    .ff-upgrade h3{margin-bottom:8px}
+    .ff-upgrade p{color:rgba(243,239,230,.78);max-width:58ch}
 
-/* Deliverables */
-.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.group h3{margin:0 0 4px;font-size:19px}
-.group .group-sub{margin:0 0 14px;color:var(--sub);font-size:14.5px}
-.deliver{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:d}
-.deliver li{display:flex;gap:12px;align-items:flex-start}
-.deliver .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--mint);color:var(--green-dark);display:grid;place-items:center;font-weight:800;font-size:13.5px}
-.deliver strong{display:block;font-size:15.5px;line-height:1.35}
-.deliver small{display:block;color:var(--sub);font-size:14px;margin-top:2px}
+    /* Comparison table */
+    .ff-table-wrap{
+      overflow-x:auto;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:var(--white);
+      -webkit-overflow-scrolling:touch;
+    }
+    .ff-table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:720px;
+      font-size:.95rem;
+    }
+    .ff-table caption{
+      text-align:left;
+      padding:16px 18px 0;
+      color:var(--muted);
+      font-size:.88rem;
+    }
+    .ff-table th,
+    .ff-table td{
+      padding:14px 16px;
+      text-align:left;
+      vertical-align:top;
+      border-bottom:1px solid var(--line);
+    }
+    .ff-table thead th{
+      background:rgba(12,37,4,.04);
+      font-size:.92rem;
+      border-bottom:1px solid var(--line-strong);
+    }
+    .ff-table thead th small{
+      display:block;
+      font-weight:400;
+      color:var(--muted);
+      font-size:.8rem;
+      margin-top:3px;
+    }
+    .ff-table tbody th{font-weight:600;width:22%}
+    .ff-table tbody tr:last-child th,
+    .ff-table tbody tr:last-child td{border-bottom:0}
+    .ff-table .col-ours{background:rgba(12,37,4,.045)}
+    .ff-table thead th.col-ours{
+      background:var(--forest);
+      color:var(--cream);
+    }
+    .ff-table thead th.col-ours small{color:rgba(243,239,230,.74)}
+    .ff-table .cost-row td,
+    .ff-table .cost-row th{font-size:1rem}
+    .ff-table .cost-row td strong{
+      font-family:var(--font-brand);
+      font-size:1.45rem;
+      font-weight:400;
+      letter-spacing:-.02em;
+    }
+    .ff-yes{color:var(--forest);font-weight:600}
+    .ff-no{color:#6b4a22;font-weight:550}
 
-/* Scope */
-.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.scope{border-radius:var(--radius);padding:26px;border:1px solid var(--line);background:#fff}
-.scope.you{background:var(--mint-2);border-color:#cfe3d5}
-.scope h3{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:26px}
-.scope .scope-sub{margin:0 0 14px;color:var(--sub);font-size:15px}
-.scope ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.scope li{display:flex;gap:10px;align-items:flex-start}
-.scope li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:10px}
-.boundary{margin-top:22px;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:15.5px;color:var(--sub)}
-.boundary strong{color:var(--ink)}
-.upgrade{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--deep);color:#fff;border-radius:var(--radius);padding:26px 28px}
-.upgrade .icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:26px}
-.upgrade h3{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:25px}
-.upgrade p{margin:0;color:#d3e2da}
+    /* Fit */
+    .ff-fit{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:28px;
+    }
+    .ff-fit h3{margin-bottom:8px}
+    .ff-fit ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+    .ff-fit li{margin:6px 0}
 
-/* Comparison */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:720px;font-size:15.5px}
-caption{text-align:left;padding:16px 20px 0;color:var(--sub);font-size:14px}
-th,td{padding:15px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-thead th{background:#f4f7f4;font-size:15px;border-bottom:2px solid var(--line-strong)}
-thead th small{display:block;font-weight:500;color:var(--sub);font-size:13px}
-tbody th{font-weight:700;width:24%}
-tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-.col-ours{background:var(--mint-2)}
-thead th.col-ours{background:var(--green);color:#fff}
-thead th.col-ours small{color:#d8efe1}
-.cost-row td,.cost-row th{font-size:17px}
-.cost-row td strong{font-family:var(--serif);font-size:24px;font-weight:600}
-.yes{color:var(--green);font-weight:750}
-.no{color:#8a5a2b;font-weight:650}
+    /* FAQ: override the shared en dash marker */
+    .page-flat-fee .faq{max-width:760px}
+    .page-flat-fee .faq details[open] summary::after{content:"\2212"}
+    .page-flat-fee .section-head.center{
+      margin-left:auto;
+      margin-right:auto;
+      text-align:center;
+    }
 
-/* Steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
-.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
-.step .n{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px;margin-bottom:16px}
-.step h3{margin:0 0 8px;font-size:18.5px;line-height:1.3}
-.step p{margin:0;color:var(--sub);font-size:15px}
+    /* Consult */
+    .ff-consult{
+      background:
+        radial-gradient(700px 280px at 90% 0%, rgba(197,208,184,.16), transparent 55%),
+        var(--forest);
+      color:var(--cream);
+      padding:72px 0;
+    }
+    .ff-consult-grid{
+      display:grid;
+      grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+      gap:36px;
+      align-items:start;
+    }
+    .ff-consult h2{max-width:12ch}
+    .ff-consult .lede{margin-top:14px;color:rgba(243,239,230,.82);max-width:42ch}
+    .ff-consult-list{
+      list-style:none;
+      margin:22px 0 0;
+      padding:0;
+      display:grid;
+      gap:10px;
+    }
+    .ff-consult-list li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:rgba(243,239,230,.86);
+    }
+    .ff-consult-list li::before{
+      content:"";
+      width:6px;height:6px;
+      border-radius:50%;
+      background:var(--moss);
+      margin-top:9px;
+      flex:0 0 auto;
+    }
+    .ff-pilot{
+      margin-top:22px;
+      padding:14px 16px;
+      border:1px solid rgba(243,239,230,.18);
+      border-radius:12px;
+      color:rgba(243,239,230,.78);
+      font-size:.92rem;
+      background:rgba(243,239,230,.04);
+    }
+    .ff-form-card{
+      background:var(--white);
+      color:var(--ink);
+      border-radius:22px;
+      padding:26px;
+      box-shadow:0 24px 60px rgba(0,0,0,.22);
+    }
+    .ff-form-card h3{margin:0 0 6px;font-size:1.7rem}
+    .ff-form-card .form-sub,
+    .ff-form-card .deploy-note,
+    .ff-form-card .ff-hint,
+    .ff-form-card label{
+      color:var(--muted);
+    }
+    .ff-form-card label{
+      color:var(--ink);
+      font-size:.82rem;
+      font-weight:600;
+      letter-spacing:.02em;
+    }
+    .ff-form-card .form-sub{margin:0 0 16px;font-size:.95rem;color:#3E4A38}
+    .ff-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ff-form-grid .full{grid-column:1 / -1}
+    .ff-form-card input{
+      width:100%;
+      border:1px solid var(--line-strong);
+      border-radius:12px;
+      padding:12px;
+      font-size:16px;
+      background:var(--white);
+      color:var(--ink);
+    }
+    .ff-form-card input:focus{
+      border-color:var(--forest);
+      box-shadow:0 0 0 4px rgba(12,37,4,.12);
+      outline:none;
+    }
+    .ff-form-card input[aria-invalid="true"]{border-color:#7a2e24}
+    .ff-req{color:#7a2e24}
+    .ff-form-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .ff-form-card .form-status{
+      margin:12px 0 0;
+      font-size:.95rem;
+      color:#0C2504;
+      min-height:1.4em;
+    }
+    .ff-preview{
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--paper);
+      padding:14px 16px;
+    }
+    .ff-preview h4{margin:0 0 8px;font-size:1.05rem}
+    .ff-preview pre{
+      margin:0;
+      white-space:pre-wrap;
+      word-break:break-word;
+      font-family:var(--font-sans);
+      font-size:.92rem;
+      color:var(--ink);
+    }
+    .ff-form-card .deploy-note{
+      margin:14px 0 0;
+      font-size:.86rem;
+      color:#3E4A38;
+    }
+    .ff-error{
+      color:#7a2e24;
+      font-size:.86rem;
+      margin:4px 0 0;
+    }
+    .page-flat-fee .btn-ghost{
+      background:transparent;
+      color:var(--forest);
+      border-color:var(--line-strong);
+      box-shadow:none;
+    }
+    .page-flat-fee .hero .btn-ghost{
+      color:var(--cream);
+      border-color:rgba(243,239,230,.42);
+    }
 
-/* Fit */
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
-.fit article{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--paper)}
-.fit h3{margin:0 0 10px;font-size:19px}
-.fit ul{margin:0;padding-left:20px;color:var(--sub)}
-.fit li{margin:6px 0}
+    .ff-note{margin-top:14px;color:var(--muted);font-size:.9rem}
 
-/* FAQ */
-.faq{max-width:820px;margin:0 auto}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
-.faq details[open]{border-color:var(--line-strong);box-shadow:0 6px 18px rgba(18,38,31,.05)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 56px 18px 22px;font-weight:700;font-size:17px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--green-dark);display:grid;place-items:center;font-size:20px;font-weight:600}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{margin:0;padding:0 22px 20px;color:var(--sub)}
-
-/* Consult */
-.consult{background:var(--deep);color:#fff;padding:84px 0}
-.consult-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.consult h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.8vw,46px);line-height:1.12;margin:0 0 16px;letter-spacing:-.8px}
-.consult .eyebrow{color:#bfe8cf}
-.consult p{color:#d3e2da;font-size:18px}
-.consult-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
-.consult-list li{display:flex;gap:10px;align-items:flex-start;color:#e6f0eb}
-.consult-list .tick{background:rgba(255,255,255,.14);color:#bfe8cf;margin-top:3px}
-.pilot{margin-top:26px;padding:14px 16px;border:1px solid rgba(255,255,255,.18);border-radius:12px;font-size:14.5px;color:#c9dbd2;background:rgba(255,255,255,.04)}
-.form-card{background:#fff;color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-.form-card h3{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:26px}
-.consult .form-card .form-sub{margin:0 0 18px;color:#24382f;font-size:15px}
-.consult .form-card .form-status{color:var(--green-dark)}
-.consult .form-card .deploy-note{color:#24382f}
-.consult .form-card .error{color:#9a3b2b}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-grid .full{grid-column:1/-1}
-.form-card label{display:block;font-size:14.5px;font-weight:700;margin-bottom:6px}
-.form-card input,.form-card select{width:100%;border:1.5px solid var(--line-strong);border-radius:10px;padding:11px 12px;font-size:16px;background:#fbfcfa}
-.req{color:#9a3b2b}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.form-status{margin:12px 0 0;font-size:14.5px;color:var(--green-dark);min-height:1.4em}
-.preview{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--mint-2);padding:14px 16px}
-.preview h4{margin:0 0 8px;font-size:15px}
-.preview pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:14.5px;color:var(--ink)}
-.deploy-note{margin:14px 0 0;font-size:13px;color:var(--sub)}
-.error{color:#9a3b2b;font-size:13.5px;margin:4px 0 0}
-
-/* Footer */
-.footer{padding:34px 0;background:#0a241d;color:#c9dbd2;font-size:14.5px}
-.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.footer a{color:#fff}
-.footer p{margin:6px 0 0;font-size:13px;color:#9fb6ab}
-
-/* Responsive */
-@media (max-width:1000px){
-  .hero-grid,.consult-grid{grid-template-columns:1fr;gap:36px}
-  .groups{grid-template-columns:1fr}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .nav-links{display:none}
-}
-@media (max-width:720px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  .hero{padding:36px 0 44px}
-  .section,.consult{padding:60px 0}
-  .calc,.form-card{padding:20px}
-  .band-inner,.scope-grid,.fit{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .net-grid,.net-results,.form-grid{grid-template-columns:1fr}
-  .upgrade{grid-template-columns:1fr;gap:14px}
-  .upgrade .btn{justify-self:start}
-  .brand-text strong{font-size:15.5px}
-  .nav .btn{padding:9px 14px;font-size:14px}
-  .savings strong{font-size:34px}
-  .broker-note{font-size:19px}
-  table{min-width:680px;font-size:14.5px}
-  th,td{padding:12px 12px}
-  caption{padding:14px 12px 0}
-  thead th:first-child,tbody th{width:7.6rem;max-width:7.6rem;padding-right:12px}
-  .cost-row th{font-size:14.5px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
-@media print{
-  .site-header,.consult .form-card,.actions{display:none}
-}
-</style>
+    @media (max-width:980px){
+      .ff-hero-grid,
+      .ff-consult-grid{grid-template-columns:1fr;gap:28px}
+      .ff-groups{grid-template-columns:1fr}
+      .page-flat-fee .hero{padding-bottom:40px}
+    }
+    @media (min-width:981px) and (max-width:1180px){
+      .ff-hero-grid{gap:28px 28px}
+      .ff-calc{padding:20px}
+      .page-flat-fee .hero h1{font-size:clamp(2.35rem, 3.2vw, 3.3rem)}
+    }
+    @media (max-width:800px){
+      .ff-trust .container,
+      .ff-scope,
+      .ff-fit,
+      .ff-upgrade,
+      .ff-net-grid,
+      .ff-net-results,
+      .ff-form-grid{grid-template-columns:1fr}
+      .ff-trust article + article{
+        border-left:0;
+        padding-left:0;
+        border-top:1px solid var(--line);
+      }
+      .ff-upgrade .btn{justify-self:start}
+      .ff-table{min-width:640px;font-size:.9rem}
+      .ff-table th,
+      .ff-table td{padding:12px 10px}
+      .ff-table caption{padding:14px 12px 0}
+      .ff-table thead th:first-child,
+      .ff-table tbody th{
+        width:7.4rem;
+        max-width:7.4rem;
+        padding-right:10px;
+      }
+      .ff-calc,.ff-form-card{padding:18px}
+      .ff-consult{padding:52px 0}
+    }
+    @media (max-width:600px){
+      .page-flat-fee .hero h1{font-size:clamp(2.3rem, 9vw, 3.1rem)}
+      .ff-price{flex-direction:column;gap:6px}
+    }
+  </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="WR Western Reserve Real Estate, Flat Fee Home Selling">
-      <span class="mark" aria-hidden="true">WR</span>
-      <span class="brand-text"><strong>WR Western Reserve Real Estate</strong><small>Flat Fee Home Selling</small></span>
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#calculator">Savings</a>
-      <a href="#included">What you receive</a>
-      <a href="#scope">Who does what</a>
-      <a href="#compare">Compare</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn small" href="#consult">Book a free intro call</a>
-  </div>
-</header>
-
-<main id="main">
-<span id="top"></span>
-
-<!-- HERO + CALCULATOR -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Flat Fee Home Selling by WR Western Reserve Real Estate</p>
-      <h1 id="hero-title">Sell your home.<br><em>Keep more of what's yours.</em></h1>
-      <blockquote class="broker-note">We're not here to sell your home. We're here to empower you to sell your own and avoid having to hire an agent.</blockquote>
-      <p class="lead">Get the expertise of a licensed Northeast Ohio real estate professional, full MLS exposure, and the tools to sell your home independently, all for one upfront fee of $1,295.</p>
-      <div class="price-row">
-        <strong>$1,295</strong>
-        <span>One upfront flat fee<br>for professional prep and your MLS launch</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="#consult">Book a free 15 minute intro call</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <ul class="hero-points">
-        <li><span class="tick" aria-hidden="true">&#10003;</span>Licensed local guidance</li>
-        <li><span class="tick" aria-hidden="true">&#10003;</span>Full MLS exposure</li>
-        <li><span class="tick" aria-hidden="true">&#10003;</span>You stay in control</li>
-      </ul>
+<body class="has-dark-hero page-flat-fee">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container header-bar">
+      <a class="brand" href="/" aria-label="Western Reserve Real Estate, home">
+        <img class="brand-mark" src="/logo.png" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">Western Reserve</span>
+          <span class="brand-sub">Real Estate</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav-links" id="site-nav" data-nav aria-label="Primary">
+        <a href="#calculator">Savings</a>
+        <a href="#included">Included</a>
+        <a href="#compare">Compare</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-small ff-cta" href="#consult">Book a call</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="calc" id="calculator" role="region" aria-labelledby="calc-title">
-      <h2 id="calc-title">How much could you keep?</h2>
-      <p class="calc-sub">Compare our flat fee with a traditional listing commission.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-stage">
+        <div class="ff-hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Flat fee home selling</p>
+            <h1 id="hero-title">Sell your home. Keep more of what&rsquo;s yours.</h1>
+            <p class="ff-quote">We&rsquo;re not here to sell your home. We&rsquo;re here to empower you to sell your own and avoid having to hire an agent.</p>
+            <p class="lede">Get the expertise of a licensed Northeast Ohio real estate professional, full MLS exposure, and the tools to sell your home independently, all for one upfront fee of $1,295.</p>
+            <div class="ff-price">
+              <b>$1,295</b>
+              <span>One upfront flat fee for professional prep and your MLS launch</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn" href="#consult">Book a free 15 minute intro call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-ghost" href="#how">See how it works</a>
+            </div>
+            <ul class="ff-points">
+              <li>Licensed local guidance</li>
+              <li>Full MLS exposure</li>
+              <li>You stay in control</li>
+            </ul>
+          </div>
 
-      <div class="field">
-        <label for="price">Estimated home value</label>
-        <div class="money"><input type="text" inputmode="numeric" id="price" value="$400,000" autocomplete="off" aria-describedby="price-hint"></div>
-        <input id="slider" type="range" min="150000" max="1500000" step="5000" value="400000" aria-label="Estimated home value slider">
-        <div class="minmax" aria-hidden="true"><span>$150,000</span><span>$1,500,000</span></div>
-        <p class="fine" id="price-hint" style="margin-top:4px">Type any value, including amounts outside the slider range.</p>
-      </div>
+          <div class="ff-calc" id="calculator" role="region" aria-labelledby="calc-title">
+            <h2 id="calc-title">How much could you keep?</h2>
+            <p class="calc-sub">Compare our flat fee with a traditional listing commission.</p>
 
-      <div class="field">
-        <span class="label" id="rate-label">Traditional listing commission to compare</span>
-        <div class="seg" role="group" aria-labelledby="rate-label">
-          <button type="button" data-rate="3" aria-pressed="true">3%</button>
-          <button type="button" data-rate="3.5" aria-pressed="false">3.5%</button>
-          <button type="button" data-rate="4" aria-pressed="false">4%</button>
-          <span class="custom-wrap">
-            <label for="rate" class="sr-only">Custom commission percent</label>
-            <input id="rate" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="3" placeholder="Custom">
-            <span aria-hidden="true">%</span>
-          </span>
-        </div>
-      </div>
+            <div class="field">
+              <label for="price">Estimated home value</label>
+              <div class="ff-money"><input type="text" inputmode="numeric" id="price" value="$400,000" autocomplete="off" aria-describedby="price-hint"></div>
+              <input id="slider" type="range" min="150000" max="1500000" step="5000" value="400000" aria-label="Estimated home value slider">
+              <div class="ff-minmax" aria-hidden="true"><span>$150,000</span><span>$1,500,000</span></div>
+              <p class="ff-fine" id="price-hint">Type any value, including amounts outside the slider range.</p>
+            </div>
 
-      <div class="savings" aria-live="polite">
-        <div>
-          <span class="lbl" id="save-label">Estimated listing fee savings</span>
-          <strong id="save">$10,705</strong>
-        </div>
-        <span class="pill" id="pct">89% less</span>
-      </div>
-
-      <div class="bars" aria-hidden="true">
-        <div>
-          <div class="barlabel"><span>Traditional listing commission</span><strong id="traditional">$12,000</strong></div>
-          <div class="track"><div class="fill" id="trad-bar" style="width:100%"></div></div>
-        </div>
-        <div>
-          <div class="barlabel"><span>WR Flat Fee Home Selling</span><strong>$1,295</strong></div>
-          <div class="track"><div class="fill ours" id="our-bar" style="width:10.8%"></div></div>
-        </div>
-      </div>
-      <p class="sr-only" id="bars-text" aria-live="polite"></p>
-
-      <div class="disclose">
-        <button type="button" class="disclose-btn" id="net-toggle" aria-expanded="false" aria-controls="net-panel">
-          <span>Estimate my net proceeds <span class="hint">(optional)</span></span>
-          <span class="chev" aria-hidden="true">&#9662;</span>
-        </button>
-        <div class="net-panel" id="net-panel" hidden>
-          <div class="net-grid">
-            <div class="full">
-              <label for="buyer-pct">Buyer agent compensation <span class="hint">(0% to 3%, optional)</span></label>
-              <div class="seg">
-                <input id="buyer-range" type="range" min="0" max="3" step="0.25" value="0" aria-label="Buyer agent compensation slider" style="flex:1 1 160px;margin:0">
-                <span class="custom-wrap" style="flex:0 1 110px">
-                  <input id="buyer-pct" type="number" inputmode="decimal" min="0" max="3" step="0.25" value="0">
+            <div class="field">
+              <span class="label" id="rate-label">Traditional listing commission to compare</span>
+              <div class="ff-seg" role="group" aria-labelledby="rate-label">
+                <button type="button" data-rate="3" aria-pressed="true">3%</button>
+                <button type="button" data-rate="3.5" aria-pressed="false">3.5%</button>
+                <button type="button" data-rate="4" aria-pressed="false">4%</button>
+                <span class="ff-custom">
+                  <label for="rate" class="sr-only">Custom commission percent</label>
+                  <input id="rate" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="3" placeholder="Custom">
                   <span aria-hidden="true">%</span>
                 </span>
               </div>
             </div>
-            <div>
-              <label for="mortgage">Remaining mortgage balance <span class="hint">(optional)</span></label>
-              <input class="plain-input" id="mortgage" type="text" inputmode="numeric" value="$0" autocomplete="off">
+
+            <div class="ff-save" aria-live="polite">
+              <div>
+                <span class="lbl" id="save-label">Estimated listing fee savings</span>
+                <strong id="save">$10,705</strong>
+              </div>
+              <span class="ff-pill" id="pct">89% less</span>
             </div>
-            <div>
-              <label for="closing">Estimated closing costs <span class="hint">(optional)</span></label>
-              <input class="plain-input" id="closing" type="text" inputmode="numeric" value="$0" autocomplete="off">
+
+            <div class="ff-bars" aria-hidden="true">
+              <div>
+                <div class="ff-barlabel"><span>Traditional listing commission</span><strong id="traditional">$12,000</strong></div>
+                <div class="ff-track"><div class="ff-fill" id="trad-bar" style="width:100%"></div></div>
+              </div>
+              <div>
+                <div class="ff-barlabel"><span>WR Flat Fee Home Selling</span><strong>$1,295</strong></div>
+                <div class="ff-track"><div class="ff-fill ours" id="our-bar" style="width:10.8%"></div></div>
+              </div>
             </div>
+            <p class="sr-only" id="bars-text" aria-live="polite"></p>
+
+            <div class="ff-disclose">
+              <button type="button" class="ff-disclose-btn" id="net-toggle" aria-expanded="false" aria-controls="net-panel">
+                <span>Estimate my net proceeds <span class="ff-hint">(optional)</span></span>
+                <span class="chev" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="ff-net" id="net-panel" hidden>
+                <div class="ff-net-grid">
+                  <div class="full">
+                    <label for="buyer-pct">Buyer agent compensation <span class="ff-hint">(0% to 3%, optional)</span></label>
+                    <div class="ff-seg">
+                      <input id="buyer-range" type="range" min="0" max="3" step="0.25" value="0" aria-label="Buyer agent compensation slider" style="flex:1 1 160px;margin:0">
+                      <span class="ff-custom" style="flex:0 1 110px">
+                        <input id="buyer-pct" type="number" inputmode="decimal" min="0" max="3" step="0.25" value="0">
+                        <span aria-hidden="true">%</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="mortgage">Remaining mortgage balance <span class="ff-hint">(optional)</span></label>
+                    <input class="ff-plain" id="mortgage" type="text" inputmode="numeric" value="$0" autocomplete="off">
+                  </div>
+                  <div>
+                    <label for="closing">Estimated closing costs <span class="ff-hint">(optional)</span></label>
+                    <input class="ff-plain" id="closing" type="text" inputmode="numeric" value="$0" autocomplete="off">
+                  </div>
+                </div>
+                <div class="ff-net-results" aria-live="polite">
+                  <div class="ff-net-card ours"><span>Estimated net with WR Flat Fee</span><strong id="net-ours">$398,705</strong></div>
+                  <div class="ff-net-card"><span>Estimated net with traditional listing</span><strong id="net-trad">$388,000</strong></div>
+                </div>
+                <p class="ff-net-diff" id="net-diff">You keep about $10,705 more with the WR flat fee.</p>
+                <p class="ff-fine">Net proceeds equal the sale price minus the listing cost, buyer agent compensation, mortgage payoff and closing costs. Buyer agent compensation, if any, is applied the same way to both options. These are estimates, not a settlement statement.</p>
+              </div>
+            </div>
+
+            <div class="ff-fee">
+              <dl>
+                <dt>MLS placement and administration</dt><dd>$300</dd>
+                <dt>Professional consultation and listing preparation</dt><dd>$995</dd>
+                <dt class="total">Total upfront fee</dt><dd class="total">$1,295</dd>
+              </dl>
+              <p>Collected upfront, regardless of whether your home sells.</p>
+            </div>
+            <p class="ff-fine">Illustrative comparison of listing costs only. Commissions are negotiable. Actual savings depend on your sale.</p>
           </div>
-          <div class="net-results" aria-live="polite">
-            <div class="net-card ours"><span>Estimated net with WR Flat Fee</span><strong id="net-ours">$398,705</strong></div>
-            <div class="net-card"><span>Estimated net with traditional listing</span><strong id="net-trad">$388,000</strong></div>
-          </div>
-          <p class="net-diff" id="net-diff">You keep about $10,705 more with the WR flat fee.</p>
-          <p class="fine">Net proceeds equal the sale price minus the listing cost, buyer agent compensation, mortgage payoff and closing costs. Buyer agent compensation, if any, is applied the same way to both options. These are estimates, not a settlement statement.</p>
         </div>
       </div>
+    </section>
 
-      <div class="fee-box">
-        <dl>
-          <dt>MLS placement and administration</dt><dd>$300</dd>
-          <dt>Professional consultation and listing preparation</dt><dd>$995</dd>
-          <dt class="total">Total upfront fee</dt><dd class="total">$1,295</dd>
-        </dl>
-        <p>Collected upfront, regardless of whether your home sells.</p>
+    <div class="ff-trust" aria-label="Program highlights">
+      <div class="container">
+        <article>
+          <b>Professionally supported</b>
+          <span>A licensed agent prepares and launches your listing with you</span>
+        </article>
+        <article>
+          <b>Full MLS exposure</b>
+          <span>Syndicated to Zillow, Realtor.com, Homes.com and major sites</span>
+        </article>
+        <article>
+          <b>You run the sale</b>
+          <span>Show, negotiate and decide on your own terms</span>
+        </article>
       </div>
-      <p class="fine">Illustrative comparison of listing costs only. Commissions are negotiable. Actual savings depend on your sale.</p>
     </div>
-  </div>
-</section>
 
-<!-- TRUST BAND -->
-<div class="band">
-  <div class="wrap band-inner">
-    <div class="band-item"><span class="tick" aria-hidden="true">&#10003;</span><span><strong>Professionally supported</strong><small>A licensed agent prepares and launches your listing with you</small></span></div>
-    <div class="band-item"><span class="tick" aria-hidden="true">&#10003;</span><span><strong>Full MLS exposure</strong><small>Syndicated to Zillow, Realtor.com, Homes.com and major sites</small></span></div>
-    <div class="band-item"><span class="tick" aria-hidden="true">&#10003;</span><span><strong>You run the sale</strong><small>Show, negotiate and decide on your own terms</small></span></div>
-  </div>
-</div>
+    <section class="section" id="included" aria-labelledby="included-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">What you receive</p>
+          <h2 id="included-title">The tools an agent uses, handed to you.</h2>
+          <p>This is more than an MLS upload. You get professional preparation, a clear pricing strategy and a complete selling system, so you can sell with confidence.</p>
+        </div>
+        <div class="ff-groups">
+          <article class="card ff-group">
+            <h3>Guidance and pricing</h3>
+            <p class="group-sub">Sit down with a licensed agent and price it right.</p>
+            <ol class="ff-deliver">
+              <li><span class="num" aria-hidden="true">01</span><span><strong>One hour in person consultation with a licensed real estate agent</strong><small>Talk through your goals, timeline and questions face to face.</small></span></li>
+              <li><span class="num" aria-hidden="true">02</span><span><strong>Comparative market analysis and recommended listing price</strong><small>See what nearby homes sold for and where your home fits. Pricing guidance, not an appraisal.</small></span></li>
+              <li><span class="num" aria-hidden="true">03</span><span><strong>Property walkthrough with preparation recommendations</strong><small>Know what to fix, clean or stage before buyers arrive.</small></span></li>
+              <li><span class="num" aria-hidden="true">04</span><span><strong>Customized listing and marketing strategy</strong><small>A plan built around your home and your local market.</small></span></li>
+            </ol>
+          </article>
+          <article class="card ff-group">
+            <h3>Listing launch</h3>
+            <p class="group-sub">Get in front of buyers and their agents.</p>
+            <ol class="ff-deliver">
+              <li><span class="num" aria-hidden="true">05</span><span><strong>MLS placement and syndication</strong><small>Your listing reaches Zillow, Realtor.com, Homes.com and other major real estate sites.</small></span></li>
+              <li><span class="num" aria-hidden="true">06</span><span><strong>Yard sign and lockbox</strong><small>Professional signage and secure showing access.</small></span></li>
+            </ol>
+          </article>
+          <article class="card ff-group">
+            <h3>Tools and paperwork</h3>
+            <p class="group-sub">Know what to do next, and have the right forms ready.</p>
+            <ol class="ff-deliver">
+              <li><span class="num" aria-hidden="true">07</span><span><strong>Digital marketing and home selling playbook</strong><small>Step by step guidance for marketing, showings, offers and closing.</small></span></li>
+              <li><span class="num" aria-hidden="true">08</span><span><strong>Recommended vendor and service provider directory</strong><small>Trusted local contacts for photos, inspections, title and more.</small></span></li>
+              <li><span class="num" aria-hidden="true">09</span><span><strong>Marketing materials and relevant transaction paperwork</strong><small>The documents you need to move from listing to closing.</small></span></li>
+              <li><span class="num" aria-hidden="true">10</span><span><strong>Initial disclosure and brokerage compliance review</strong><small>Your disclosures and listing details are reviewed before launch.</small></span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<!-- WHAT YOU RECEIVE -->
-<section class="section" id="included" aria-labelledby="included-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">What you receive</p>
-      <h2 class="title" id="included-title">The tools an agent uses, handed to you.</h2>
-      <p>This is more than an MLS upload. You get professional preparation, a clear pricing strategy and a complete selling system, so you can sell with confidence.</p>
-    </div>
-    <div class="groups">
-      <div class="group">
-        <h3>Guidance and pricing</h3>
-        <p class="group-sub">Sit down with a licensed agent and price it right.</p>
-        <ol class="deliver">
-          <li><span class="num" aria-hidden="true">1</span><span><strong>One hour in person consultation with a licensed real estate agent</strong><small>Talk through your goals, timeline and questions face to face.</small></span></li>
-          <li><span class="num" aria-hidden="true">2</span><span><strong>Comparative market analysis and recommended listing price</strong><small>See what nearby homes sold for and where your home fits. Pricing guidance, not an appraisal.</small></span></li>
-          <li><span class="num" aria-hidden="true">3</span><span><strong>Property walkthrough with preparation recommendations</strong><small>Know what to fix, clean or stage before buyers arrive.</small></span></li>
-          <li><span class="num" aria-hidden="true">4</span><span><strong>Customized listing and marketing strategy</strong><small>A plan built around your home and your local market.</small></span></li>
-        </ol>
+    <section class="section" id="scope" aria-labelledby="scope-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Clear scope</p>
+          <h2 id="scope-title">What we handle, and what you handle.</h2>
+          <p>We prepare and launch your listing. After that, you run the sale yourself, and you keep the equity a traditional listing commission would have taken.</p>
+        </div>
+        <div class="ff-scope">
+          <article class="card">
+            <h3>What WR handles</h3>
+            <p class="helper">Up to and through your listing launch.</p>
+            <ul class="list">
+              <li>Your in person consultation, pricing analysis and prep walkthrough</li>
+              <li>Your listing and marketing strategy</li>
+              <li>MLS entry, syndication and required MLS status updates</li>
+              <li>Yard sign, lockbox, playbook, vendor directory and paperwork</li>
+              <li>Initial disclosure and brokerage compliance review</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>What you handle after launch</h3>
+            <p class="helper">You stay in control of every decision.</p>
+            <ul class="list">
+              <li>Answering buyer inquiries</li>
+              <li>Scheduling showings</li>
+              <li>Hosting open houses</li>
+              <li>Negotiating with buyers</li>
+              <li>Reviewing offers</li>
+              <li>Coordinating the transaction through closing</li>
+            </ul>
+          </article>
+        </div>
+        <p class="ff-boundary"><strong>Where our role ends:</strong> After launch, Western Reserve Real Estate (Western Reserve Realty LLC) stays involved only as needed for its contractual, regulatory and MLS obligations. Ongoing representation is not included unless it is separately contracted.</p>
+        <div class="panel panel-dark ff-upgrade">
+          <div>
+            <p class="eyebrow">Full service</p>
+            <h3>Need full support later?</h3>
+            <p>If an offer gets tricky, or you decide you want full representation down the road, you can upgrade to full service with Western Reserve Real Estate. No pressure, and only if you want it.</p>
+          </div>
+          <a class="btn" href="#consult">Ask about it on a call</a>
+        </div>
       </div>
-      <div class="group">
-        <h3>Listing launch</h3>
-        <p class="group-sub">Get in front of buyers and their agents.</p>
-        <ol class="deliver" start="5">
-          <li><span class="num" aria-hidden="true">5</span><span><strong>MLS placement and syndication</strong><small>Your listing reaches Zillow, Realtor.com, Homes.com and other major real estate sites.</small></span></li>
-          <li><span class="num" aria-hidden="true">6</span><span><strong>Yard sign and lockbox</strong><small>Professional signage and secure showing access.</small></span></li>
-        </ol>
-      </div>
-      <div class="group">
-        <h3>Tools and paperwork</h3>
-        <p class="group-sub">Know what to do next, and have the right forms ready.</p>
-        <ol class="deliver">
-          <li><span class="num" aria-hidden="true">7</span><span><strong>Digital marketing and home selling playbook</strong><small>Step by step guidance for marketing, showings, offers and closing.</small></span></li>
-          <li><span class="num" aria-hidden="true">8</span><span><strong>Recommended vendor and service provider directory</strong><small>Trusted local contacts for photos, inspections, title and more.</small></span></li>
-          <li><span class="num" aria-hidden="true">9</span><span><strong>Marketing materials and relevant transaction paperwork</strong><small>The documents you need to move from listing to closing.</small></span></li>
-          <li><span class="num" aria-hidden="true">10</span><span><strong>Initial disclosure and brokerage compliance review</strong><small>Your disclosures and listing details are reviewed before launch.</small></span></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- SCOPE -->
-<section class="section alt" id="scope" aria-labelledby="scope-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Clear scope</p>
-      <h2 class="title" id="scope-title">What we handle, and what you handle.</h2>
-      <p>We prepare and launch your listing. After that, you run the sale yourself, and you keep the equity a traditional listing commission would have taken.</p>
-    </div>
-    <div class="scope-grid">
-      <div class="scope">
-        <h3>What WR handles</h3>
-        <p class="scope-sub">Up to and through your listing launch.</p>
-        <ul>
-          <li>Your in person consultation, pricing analysis and prep walkthrough</li>
-          <li>Your listing and marketing strategy</li>
-          <li>MLS entry, syndication and required MLS status updates</li>
-          <li>Yard sign, lockbox, playbook, vendor directory and paperwork</li>
-          <li>Initial disclosure and brokerage compliance review</li>
-        </ul>
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="kicker">Compare your options</p>
+          <h2 id="compare-title">DIY, guided, or full service.</h2>
+          <p>Selling on your own can work, but most owners give up exposure or guidance. A traditional agent handles everything, at a percentage of your sale. Our flat fee program sits in the middle.</p>
+        </div>
+        <div class="ff-table-wrap" tabindex="0" role="region" aria-label="Comparison of selling options, scroll sideways on small screens">
+          <table class="ff-table">
+            <caption>Comparison of three ways to sell your home.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">DIY For Sale By Owner<small>On your own</small></th>
+                <th scope="col" class="col-ours">WR Flat Fee Home Selling<small>$1,295 upfront</small></th>
+                <th scope="col">Traditional agent<small>3% to 4% listing commission</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MLS exposure</th><td class="ff-no">Usually none, unless you buy a separate listing</td><td class="col-ours ff-yes">Yes, plus syndication to Zillow, Realtor.com and Homes.com</td><td class="ff-yes">Yes</td></tr>
+              <tr><th scope="row">Pricing and market analysis</th><td class="ff-no">Your own research</td><td class="col-ours ff-yes">Comparative market analysis and recommended price</td><td class="ff-yes">Usually included</td></tr>
+              <tr><th scope="row">Preparation walkthrough</th><td class="ff-no">On your own</td><td class="col-ours ff-yes">Walkthrough with prep recommendations</td><td class="ff-yes">Usually included</td></tr>
+              <tr><th scope="row">Paperwork and playbook</th><td class="ff-no">Find and figure out forms yourself</td><td class="col-ours ff-yes">Playbook, paperwork and compliance review</td><td class="ff-yes">Agent handles it</td></tr>
+              <tr><th scope="row">Who runs showings and negotiations</th><td>You</td><td class="col-ours">You, with the option to upgrade later</td><td>The listing agent</td></tr>
+              <tr class="cost-row"><th scope="row">Seller listing cost on a $400,000 home</th><td>Varies</td><td class="col-ours"><strong>$1,295</strong></td><td><strong>$12,000 to $16,000</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ff-note">Listing costs only. Buyer agent compensation and other closing costs are separate and may apply to any option. Commissions are negotiable.</p>
       </div>
-      <div class="scope you">
-        <h3>What you handle after launch</h3>
-        <p class="scope-sub">You stay in control of every decision.</p>
-        <ul>
-          <li>Answering buyer inquiries</li>
-          <li>Scheduling showings</li>
-          <li>Hosting open houses</li>
-          <li>Negotiating with buyers</li>
-          <li>Reviewing offers</li>
-          <li>Coordinating the transaction through closing</li>
-        </ul>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">We help you launch. You take it from there.</h2>
+          <p>Four simple steps from first conversation to a live listing.</p>
+        </div>
+        <div class="process">
+          <article>
+            <span class="step-no">01</span>
+            <h3>Quick intro call</h3>
+            <p>A free 15 minute call to learn about your home, answer your questions and see if the program fits.</p>
+          </article>
+          <article>
+            <span class="step-no">02</span>
+            <h3>In person walkthrough and prep</h3>
+            <p>Meet a licensed agent at your home for a one hour consultation, market analysis, pricing recommendation and prep plan.</p>
+          </article>
+          <article>
+            <span class="step-no">03</span>
+            <h3>MLS launch and syndication</h3>
+            <p>We place your home on the MLS, syndicate it to the major sites, and set up your sign, lockbox and paperwork.</p>
+          </article>
+          <article>
+            <span class="step-no">04</span>
+            <h3>You run showings and keep your equity</h3>
+            <p>Handle inquiries, showings, offers and closing yourself, and keep what a listing commission would have cost.</p>
+          </article>
+        </div>
+
+        <div class="ff-fit">
+          <article class="card">
+            <h3>A good fit if you</h3>
+            <ul>
+              <li>Want to stay in control of your sale</li>
+              <li>Are comfortable showing your home and talking with buyers</li>
+              <li>Want professional pricing help and full MLS exposure</li>
+              <li>Prefer one known upfront cost</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Full service may suit you better if you</h3>
+            <ul>
+              <li>Do not want to handle calls or showings</li>
+              <li>Want an agent to negotiate for you</li>
+              <li>Need someone to manage the transaction through closing</li>
+            </ul>
+          </article>
+        </div>
       </div>
-    </div>
-    <p class="boundary"><strong>Where our role ends:</strong> After launch, WR Western Reserve Real Estate (Western Reserve Realty LLC) stays involved only as needed for its contractual, regulatory and MLS obligations. Ongoing representation is not included unless it is separately contracted.</p>
-    <div class="upgrade">
-      <div class="icon" aria-hidden="true">&#8599;</div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="kicker">Questions</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does my home show up on Zillow and Realtor.com?</summary>
+            <p>Yes. Your home is placed on the MLS and syndicated to Zillow, Realtor.com, Homes.com and other major real estate websites, the same way agent listed homes appear. That puts it in front of buyers and the agents who work with them.</p>
+          </details>
+          <details>
+            <summary>What about buyer agents?</summary>
+            <p>Buyer agent compensation is separate from the $1,295 fee and is negotiable. Some buyers come without an agent, and others are represented. You decide how you want to handle any request for buyer agent compensation, and your playbook explains how these conversations usually work. You can also use the optional net proceeds estimator above to see how it affects your numbers.</p>
+          </details>
+          <details>
+            <summary>Why $1,295 instead of a $99 MLS only site?</summary>
+            <p>A low cost MLS only site typically uploads your listing and leaves the rest to you. Our fee covers a one hour in person consultation with a licensed agent, a comparative market analysis and pricing recommendation, a preparation walkthrough, a custom marketing strategy, a yard sign and lockbox, a selling playbook, a vendor directory, your paperwork and a compliance review. You are paying for professional preparation and a confident launch, not just a listing upload.</p>
+          </details>
+          <details>
+            <summary>What if I get an offer and want help negotiating?</summary>
+            <p>Under this program, reviewing and negotiating offers is your responsibility, and your playbook and paperwork are there to guide you. If you would like professional help at that point, you can upgrade to full service representation with Western Reserve Real Estate under a separate agreement.</p>
+          </details>
+          <details>
+            <summary>Is the fee due upfront even if I don&rsquo;t sell?</summary>
+            <p>Yes. The $1,295 is an upfront fee for the consultation, preparation and listing launch services. It is collected regardless of whether your home sells, which is how we can offer professional support without taking a percentage of your sale.</p>
+          </details>
+          <details>
+            <summary>Can I switch to full service later?</summary>
+            <p>Yes. If you decide you want more help at any point, you can move to full service with Western Reserve Real Estate. There is no pressure to do so, and many owners are happy to handle the sale themselves.</p>
+          </details>
+          <details>
+            <summary>Can I change my listing after it goes live?</summary>
+            <p>Required MLS status changes and updates are handled as set out in your listing agreement. Day to day selling decisions, such as showings and offers, stay with you.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="ff-consult" id="consult" aria-labelledby="consult-title">
+      <div class="container ff-consult-grid">
+        <div>
+          <p class="eyebrow">Start with a conversation</p>
+          <h2 id="consult-title">Book a free 15 minute intro call.</h2>
+          <p class="lede">No checkout and no commitment. Tell us about your home, and we will walk you through how the program works, what you would receive and whether it fits your plans.</p>
+          <ul class="ff-consult-list">
+            <li>Free, with no obligation</li>
+            <li>Talk with a licensed Northeast Ohio real estate professional</li>
+            <li>Get your savings estimate reviewed for your home</li>
+          </ul>
+          <p class="ff-pilot">Limited free pilot spots may be available for early Northeast Ohio homeowners who want to test the program. Ask about it on your intro call.</p>
+        </div>
+
+        <div class="ff-form-card">
+          <h3>Request your intro call</h3>
+          <p class="form-sub">Share a few details and we will prepare your estimate summary.</p>
+          <form id="consult-form" novalidate>
+            <div class="ff-form-grid">
+              <div class="full">
+                <label for="f-address">Property address <span class="ff-req" aria-hidden="true">*</span></label>
+                <input id="f-address" name="address" type="text" autocomplete="street-address" required aria-describedby="err-address">
+                <p class="ff-error" id="err-address" hidden>Please enter the property address.</p>
+              </div>
+              <div>
+                <label for="f-price">Estimated home price</label>
+                <input id="f-price" name="price" type="text" inputmode="numeric" value="$400,000" autocomplete="off">
+              </div>
+              <div>
+                <label for="f-name">Your name <span class="ff-req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+                <p class="ff-error" id="err-name" hidden>Please enter your name.</p>
+              </div>
+              <div class="full">
+                <label for="f-contact">Best way to reach you <span class="ff-req" aria-hidden="true">*</span></label>
+                <input id="f-contact" name="contact" type="text" placeholder="Phone or email, and best time to call" required aria-describedby="err-contact">
+                <p class="ff-error" id="err-contact" hidden>Please tell us the best way to reach you.</p>
+              </div>
+            </div>
+            <div class="ff-form-actions">
+              <button type="submit" class="btn">Prepare my request</button>
+              <button type="button" class="btn btn-ghost" id="copy-btn">Copy my request summary</button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <div class="ff-preview" id="preview" hidden>
+              <h4>Your request summary</h4>
+              <pre id="preview-text"></pre>
+            </div>
+            <p class="deploy-note">Preview version. Online request submission will be connected when this page is deployed to wrohio.com. Until then, you can copy your summary and reply to the message that brought you here.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="brand-mark" src="/logo.png" alt="" width="48" height="48">
+        <p class="footer-name">Western Reserve Real Estate</p>
+        <p class="footer-tag">Independent brokerage in Twinsburg, Ohio. Western Reserve Realty, LLC.</p>
+      </div>
       <div>
-        <h3>Need full support later?</h3>
-        <p>If an offer gets tricky, or you decide you want full representation down the road, you can upgrade to full service with WR Western Reserve Real Estate. No pressure, and only if you want it.</p>
+        <p class="footer-label">Office</p>
+        <address>
+          9329 Ravenna Rd, Suite C<br>
+          Twinsburg, OH 44087
+        </address>
+        <p class="footer-meta">Twinsburg, Macedonia, Hudson, Aurora, and nearby Northeast Ohio towns.</p>
       </div>
-      <a class="btn light" href="#consult">Ask about it on a call</a>
+      <div>
+        <p class="footer-label">Contact</p>
+        <p><a href="tel:+12167676078">(216) 767-6078</a></p>
+        <p><a href="mailto:info@wrohio.com">info@wrohio.com</a></p>
+        <p class="footer-meta">Alex Shahidian, Principal Broker</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/buy.html">Buy</a>
+        <a href="/sell.html">Sell</a>
+        <a href="/communities/">Communities</a>
+        <a href="/tools.html">Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/team.html">Team</a>
+        <a href="/join.html">Join WR</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
     </div>
-  </div>
-</section>
-
-<!-- COMPARISON -->
-<section class="section" id="compare" aria-labelledby="compare-title">
-  <div class="wrap">
-    <div class="section-head center">
-      <p class="eyebrow">Compare your options</p>
-      <h2 class="title" id="compare-title">DIY, guided, or full service.</h2>
-      <p>Selling on your own can work, but most owners give up exposure or guidance. A traditional agent handles everything, at a percentage of your sale. Our flat fee program sits in the middle.</p>
+    <div class="container footer-base">
+      <p>© 2026 Western Reserve Real Estate</p>
+      <p>Flat Fee Home Selling. Private preview. Service terms are subject to the listing agreement and brokerage review.</p>
     </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of selling options, scroll sideways on small screens">
-      <table>
-        <caption>Comparison of three ways to sell your home.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Feature</th>
-            <th scope="col">DIY For Sale By Owner<small>On your own</small></th>
-            <th scope="col" class="col-ours">WR Flat Fee Home Selling<small>$1,295 upfront</small></th>
-            <th scope="col">Traditional agent<small>3% to 4% listing commission</small></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">MLS exposure</th><td class="no">Usually none, unless you buy a separate listing</td><td class="col-ours yes">Yes, plus syndication to Zillow, Realtor.com and Homes.com</td><td class="yes">Yes</td></tr>
-          <tr><th scope="row">Pricing and market analysis</th><td class="no">Your own research</td><td class="col-ours yes">Comparative market analysis and recommended price</td><td class="yes">Usually included</td></tr>
-          <tr><th scope="row">Preparation walkthrough</th><td class="no">On your own</td><td class="col-ours yes">Walkthrough with prep recommendations</td><td class="yes">Usually included</td></tr>
-          <tr><th scope="row">Paperwork and playbook</th><td class="no">Find and figure out forms yourself</td><td class="col-ours yes">Playbook, paperwork and compliance review</td><td class="yes">Agent handles it</td></tr>
-          <tr><th scope="row">Who runs showings and negotiations</th><td>You</td><td class="col-ours">You, with the option to upgrade later</td><td>The listing agent</td></tr>
-          <tr class="cost-row"><th scope="row">Seller listing cost on a $400,000 home</th><td>Varies</td><td class="col-ours"><strong>$1,295</strong></td><td><strong>$12,000 to $16,000</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">Listing costs only. Buyer agent compensation and other closing costs are separate and may apply to any option. Commissions are negotiable.</p>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section alt" id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">How it works</p>
-      <h2 class="title" id="how-title">We help you launch. You take it from there.</h2>
-      <p>Four simple steps from first conversation to a live listing.</p>
-    </div>
-    <ol class="steps">
-      <li class="step"><div class="n" aria-hidden="true">1</div><h3>Quick intro call</h3><p>A free 15 minute call to learn about your home, answer your questions and see if the program fits.</p></li>
-      <li class="step"><div class="n" aria-hidden="true">2</div><h3>In person walkthrough and prep</h3><p>Meet a licensed agent at your home for a one hour consultation, market analysis, pricing recommendation and prep plan.</p></li>
-      <li class="step"><div class="n" aria-hidden="true">3</div><h3>MLS launch and syndication</h3><p>We place your home on the MLS, syndicate it to the major sites, and set up your sign, lockbox and paperwork.</p></li>
-      <li class="step"><div class="n" aria-hidden="true">4</div><h3>You run showings and keep your equity</h3><p>Handle inquiries, showings, offers and closing yourself, and keep what a listing commission would have cost.</p></li>
-    </ol>
-
-    <div class="fit">
-      <article>
-        <h3>A good fit if you</h3>
-        <ul>
-          <li>Want to stay in control of your sale</li>
-          <li>Are comfortable showing your home and talking with buyers</li>
-          <li>Want professional pricing help and full MLS exposure</li>
-          <li>Prefer one known upfront cost</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Full service may suit you better if you</h3>
-        <ul>
-          <li>Do not want to handle calls or showings</li>
-          <li>Want an agent to negotiate for you</li>
-          <li>Need someone to manage the transaction through closing</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
-    <div class="section-head center">
-      <p class="eyebrow">Questions</p>
-      <h2 class="title" id="faq-title">Frequently asked questions</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>Does my home show up on Zillow and Realtor.com?</summary>
-        <p>Yes. Your home is placed on the MLS and syndicated to Zillow, Realtor.com, Homes.com and other major real estate websites, the same way agent listed homes appear. That puts it in front of buyers and the agents who work with them.</p>
-      </details>
-      <details>
-        <summary>What about buyer agents?</summary>
-        <p>Buyer agent compensation is separate from the $1,295 fee and is negotiable. Some buyers come without an agent, and others are represented. You decide how you want to handle any request for buyer agent compensation, and your playbook explains how these conversations usually work. You can also use the optional net proceeds estimator above to see how it affects your numbers.</p>
-      </details>
-      <details>
-        <summary>Why $1,295 instead of a $99 MLS only site?</summary>
-        <p>A low cost MLS only site typically uploads your listing and leaves the rest to you. Our fee covers a one hour in person consultation with a licensed agent, a comparative market analysis and pricing recommendation, a preparation walkthrough, a custom marketing strategy, a yard sign and lockbox, a selling playbook, a vendor directory, your paperwork and a compliance review. You are paying for professional preparation and a confident launch, not just a listing upload.</p>
-      </details>
-      <details>
-        <summary>What if I get an offer and want help negotiating?</summary>
-        <p>Under this program, reviewing and negotiating offers is your responsibility, and your playbook and paperwork are there to guide you. If you would like professional help at that point, you can upgrade to full service representation with WR Western Reserve Real Estate under a separate agreement.</p>
-      </details>
-      <details>
-        <summary>Is the fee due upfront even if I don't sell?</summary>
-        <p>Yes. The $1,295 is an upfront fee for the consultation, preparation and listing launch services. It is collected regardless of whether your home sells, which is how we can offer professional support without taking a percentage of your sale.</p>
-      </details>
-      <details>
-        <summary>Can I switch to full service later?</summary>
-        <p>Yes. If you decide you want more help at any point, you can move to full service with WR Western Reserve Real Estate. There is no pressure to do so, and many owners are happy to handle the sale themselves.</p>
-      </details>
-      <details>
-        <summary>Can I change my listing after it goes live?</summary>
-        <p>Required MLS status changes and updates are handled as set out in your listing agreement. Day to day selling decisions, such as showings and offers, stay with you.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- CONSULT -->
-<section class="consult" id="consult" aria-labelledby="consult-title">
-  <div class="wrap consult-grid">
-    <div>
-      <p class="eyebrow">Start with a conversation</p>
-      <h2 id="consult-title">Book a free 15 minute intro call.</h2>
-      <p>No checkout and no commitment. Tell us about your home, and we will walk you through how the program works, what you would receive and whether it fits your plans.</p>
-      <ul class="consult-list">
-        <li><span class="tick" aria-hidden="true">&#10003;</span>Free, with no obligation</li>
-        <li><span class="tick" aria-hidden="true">&#10003;</span>Talk with a licensed Northeast Ohio real estate professional</li>
-        <li><span class="tick" aria-hidden="true">&#10003;</span>Get your savings estimate reviewed for your home</li>
-      </ul>
-      <p class="pilot">Limited free pilot spots may be available for early Northeast Ohio homeowners who want to test the program. Ask about it on your intro call.</p>
-    </div>
-
-    <div class="form-card">
-      <h3>Request your intro call</h3>
-      <p class="form-sub">Share a few details and we will prepare your estimate summary.</p>
-      <form id="consult-form" novalidate>
-        <div class="form-grid">
-          <div class="full">
-            <label for="f-address">Property address <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-address" name="address" type="text" autocomplete="street-address" required aria-describedby="err-address">
-            <p class="error" id="err-address" hidden>Please enter the property address.</p>
-          </div>
-          <div>
-            <label for="f-price">Estimated home price</label>
-            <input id="f-price" name="price" type="text" inputmode="numeric" value="$400,000" autocomplete="off">
-          </div>
-          <div>
-            <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <p class="error" id="err-name" hidden>Please enter your name.</p>
-          </div>
-          <div class="full">
-            <label for="f-contact">Best way to reach you <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-contact" name="contact" type="text" placeholder="Phone or email, and best time to call" required aria-describedby="err-contact">
-            <p class="error" id="err-contact" hidden>Please tell us the best way to reach you.</p>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn">Prepare my request</button>
-          <button type="button" class="btn ghost" id="copy-btn">Copy my request summary</button>
-        </div>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <div class="preview" id="preview" hidden>
-          <h4>Your request summary</h4>
-          <pre id="preview-text"></pre>
-        </div>
-        <p class="deploy-note">Preview version. Online request submission will be connected when this page is deployed to wrohio.com. Until then, you can copy your summary and reply to the message that brought you here.</p>
-      </form>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div>
-      <strong>WR Western Reserve Real Estate (Western Reserve Realty LLC)</strong><br>
-      <a href="https://wrohio.com">https://wrohio.com</a>
-      <p>Flat Fee Home Selling. Private preview for Northeast Ohio homeowners. Service terms are subject to the listing agreement and brokerage review.</p>
-    </div>
-    <div><a href="#top">Back to top</a></div>
-  </div>
-</footer>
+  </footer>
 
 <script>
 (function () {
@@ -776,7 +1350,6 @@ thead th.col-ours small{color:#d8efe1}
     });
   });
 
-  // Net proceeds toggle
   var toggle = $("net-toggle");
   var panel = $("net-panel");
   toggle.addEventListener("click", function () {
@@ -816,7 +1389,6 @@ thead th.col-ours small{color:#d8efe1}
     $("f-price").value = fmt(digits($("f-price").value));
   });
 
-  // Consultation form
   var form = $("consult-form");
   var requiredFields = [["f-address", "err-address"], ["f-name", "err-name"], ["f-contact", "err-contact"]];
   function fieldIsBad(el) { return el.value.trim() === ""; }
@@ -851,7 +1423,7 @@ thead th.col-ours small{color:#d8efe1}
   function summary() {
     var traditional = home * rate / 100;
     var lines = [
-      "Intro call request: Flat Fee Home Selling by WR Western Reserve Real Estate (Western Reserve Realty LLC)",
+      "Intro call request: Flat Fee Home Selling by Western Reserve Real Estate (Western Reserve Realty LLC)",
       "Property address: " + ($("f-address").value.trim() || "Not provided"),
       "Name: " + ($("f-name").value.trim() || "Not provided"),
       "Best way to reach me: " + ($("f-contact").value.trim() || "Not provided"),
