@@ -129,35 +129,29 @@
     /* Hero */
     .page-flat-fee .hero{
       min-height:0;
-      padding:28px 0 56px;
+      padding:36px 0 72px;
       overflow:visible;
     }
     .page-flat-fee .hero-stage{
       display:block;
-      padding:12px 0 0;
+      padding:18px 0 0;
       align-items:stretch;
     }
-    .ff-hero-grid{
-      display:grid;
-      grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);
-      gap:36px 48px;
-      align-items:start;
-    }
-    .page-flat-fee .hero-copy{max-width:none}
+    .page-flat-fee .hero-copy{max-width:760px}
     .page-flat-fee .hero h1{
-      max-width:11.5em;
-      font-size:clamp(2.55rem, 3.4vw + 1rem, 4.35rem);
+      max-width:12em;
+      font-size:clamp(2.7rem, 3.6vw + 1rem, 4.7rem);
     }
     .ff-quote{
       margin:22px 0 0;
-      max-width:38ch;
+      max-width:36ch;
       font-family:var(--font-brand);
-      font-size:clamp(1.2rem, 1.4vw, 1.45rem);
+      font-size:clamp(1.25rem, 1.5vw, 1.55rem);
       line-height:1.35;
       letter-spacing:-.02em;
       color:rgba(243,239,230,.92);
     }
-    .page-flat-fee .hero .lede{max-width:46ch}
+    .page-flat-fee .hero .lede{max-width:58ch}
     .ff-price{
       display:flex;
       align-items:baseline;
@@ -196,68 +190,23 @@
       flex:0 0 auto;
     }
 
-    /* Hero value preview: scannable package near the fold */
-    .ff-hero-preview{
-      margin-top:22px;
-      padding:16px 0 0;
-      border-top:1px solid rgba(243,239,230,.16);
-    }
-    .ff-hero-preview-head{
-      display:flex;
-      align-items:baseline;
-      justify-content:space-between;
-      gap:12px 20px;
-      flex-wrap:wrap;
-      margin-bottom:12px;
-    }
-    .ff-hero-preview-head p{
-      margin:0;
-      font-size:.78rem;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      color:var(--brass-soft);
-    }
-    .ff-hero-preview-head a{
-      color:var(--cream);
-      font-size:.92rem;
-      text-decoration:none;
-      border-bottom:1px solid rgba(196,164,106,.55);
-    }
-    .ff-hero-preview-head a:hover{border-bottom-color:var(--brass-soft)}
-    .ff-hero-chips{
-      list-style:none;
-      margin:0;
-      padding:0;
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:8px;
-    }
-    .ff-hero-chips li{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:7px 10px 7px 8px;
-      border:1px solid rgba(243,239,230,.16);
-      border-radius:12px;
-      background:rgba(243,239,230,.05);
-      color:rgba(243,239,230,.9);
-      font-size:.84rem;
-      line-height:1.2;
-    }
-    .ff-hero-chips svg{
-      width:16px;height:16px;
-      flex:0 0 auto;
-      color:var(--brass-soft);
-    }
-
     /* Calculator */
+    .ff-savings{padding-top:8px}
+    .ff-save-grid{
+      display:grid;
+      grid-template-columns:minmax(0,.82fr) minmax(340px,1.18fr);
+      gap:36px 48px;
+      align-items:start;
+    }
+    .ff-save-copy h2{max-width:12ch}
+    .ff-save-copy p{margin-top:14px;color:var(--muted);max-width:38ch}
     .ff-calc{
       background:var(--white);
       color:var(--ink);
-      border:1px solid rgba(243,239,230,.18);
+      border:1px solid var(--line);
       border-radius:22px;
-      padding:22px 22px 20px;
-      box-shadow:0 24px 60px rgba(0,0,0,.22);
+      padding:26px 26px 22px;
+      box-shadow:0 12px 32px rgba(12,37,4,.06);
       min-width:0;
     }
     .ff-calc h2{
@@ -515,94 +464,55 @@
     }
     .ff-fee p{margin:8px 0 0;color:var(--muted);font-size:.84rem}
 
-    /* Trust strip */
-    .ff-trust{
-      background:var(--cream);
-      border-bottom:1px solid var(--line);
-    }
-    .ff-trust .container{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-    }
-    .ff-trust article{padding:22px 20px 22px 0}
-    .ff-trust article + article{
-      padding-left:20px;
-      border-left:1px solid var(--line);
-    }
-    .ff-trust b{
-      display:block;
-      font-family:var(--font-brand);
-      font-weight:400;
-      font-size:1.35rem;
-      letter-spacing:-.02em;
-    }
-    .ff-trust span{
-      display:block;
-      margin-top:4px;
-      color:var(--muted);
-      font-size:.92rem;
-    }
-
     /* Included value showcase */
-    .ff-value{padding-top:56px;padding-bottom:64px}
+    .ff-value{padding-top:64px;padding-bottom:56px}
     .ff-pack{
       display:grid;
-      grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
-      gap:28px 36px;
-      align-items:stretch;
-      margin:0 0 28px;
-      padding:28px 30px;
-      border-radius:24px;
-      color:var(--cream);
-      background:
-        radial-gradient(520px 240px at 100% 0%, rgba(196,164,106,.18), transparent 58%),
-        radial-gradient(420px 220px at 0% 100%, rgba(197,208,184,.12), transparent 55%),
-        var(--forest);
-      box-shadow:0 22px 50px rgba(12,37,4,.16);
+      grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);
+      gap:28px 48px;
+      align-items:end;
+      margin:0 0 36px;
+      padding:0 0 28px;
+      border-bottom:1px solid var(--line);
     }
-    .ff-pack .kicker{color:var(--brass-soft);margin-bottom:10px}
-    .ff-pack h2{color:var(--cream);max-width:14ch}
+    .ff-pack .kicker{color:var(--brass-deep);margin-bottom:10px}
+    .ff-pack h2{color:var(--ink);max-width:14ch}
     .ff-pack-lead{
       margin:14px 0 0;
-      max-width:42ch;
-      color:rgba(243,239,230,.82);
+      max-width:46ch;
+      color:var(--muted);
       font-size:1.02rem;
     }
     .ff-pack-count{
       display:inline-flex;
       align-items:center;
-      gap:8px;
-      margin-top:18px;
-      padding:7px 12px;
-      border:1px solid rgba(196,164,106,.38);
-      border-radius:999px;
-      color:var(--brass-soft);
+      margin-top:16px;
+      color:var(--brass-deep);
       font-size:.82rem;
       letter-spacing:.08em;
       text-transform:uppercase;
     }
     .ff-pack-price{
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      padding:8px 0 8px 28px;
-      border-left:1px solid rgba(243,239,230,.16);
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:20px 22px;
     }
     .ff-pack-price .lbl{
       font-size:.75rem;
       letter-spacing:.14em;
       text-transform:uppercase;
-      color:rgba(243,239,230,.62);
+      color:var(--muted);
     }
     .ff-pack-price b{
       display:block;
-      margin:6px 0 16px;
+      margin:6px 0 14px;
       font-family:var(--font-brand);
       font-weight:400;
-      font-size:clamp(2.6rem, 4vw, 3.4rem);
+      font-size:clamp(2.3rem, 3.4vw, 3rem);
       letter-spacing:-.04em;
       line-height:1;
-      color:var(--cream);
+      color:var(--forest);
     }
     .ff-pack-price dl{
       margin:0;
@@ -611,59 +521,48 @@
       gap:8px 16px;
       font-size:.95rem;
     }
-    .ff-pack-price dt{color:rgba(243,239,230,.74)}
+    .ff-pack-price dt{color:var(--muted)}
     .ff-pack-price dd{
       margin:0;
       font-weight:600;
       text-align:right;
       font-variant-numeric:tabular-nums;
-      color:var(--cream);
+      color:var(--ink);
     }
     .ff-pack-price .total{
-      border-top:1px solid rgba(196,164,106,.35);
+      border-top:1px solid var(--line);
       padding-top:10px;
       margin-top:4px;
-      color:var(--brass-soft);
+      color:var(--forest);
       font-weight:650;
     }
     .ff-pack-price p{
       margin:12px 0 0;
-      color:rgba(243,239,230,.68);
+      color:var(--muted);
       font-size:.86rem;
     }
-    .ff-bento{display:grid;gap:22px}
+    .ff-bento{display:grid;gap:32px}
     .ff-bento-group h3{
       margin:0 0 4px;
       font-size:1.35rem;
     }
     .ff-bento-group .group-sub{
-      margin:0 0 12px;
+      margin:0 0 8px;
       color:var(--muted);
       font-size:.95rem;
     }
     .ff-bento-grid{
       display:grid;
-      gap:12px;
+      grid-template-columns:1fr 1fr;
+      gap:0 36px;
     }
-    .ff-bento-grid.guide{grid-template-columns:repeat(4,1fr)}
-    .ff-bento-grid.launch{grid-template-columns:1.45fr .9fr}
-    .ff-bento-grid.tools{grid-template-columns:repeat(4,1fr)}
     .ff-tile{
-      display:flex;
-      flex-direction:column;
-      min-height:100%;
-      padding:18px 18px 16px;
-      border:1px solid var(--line);
-      border-radius:18px;
-      background:var(--white);
-      box-shadow:0 8px 24px rgba(12,37,4,.04);
-    }
-    .ff-tile-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      margin-bottom:14px;
+      display:grid;
+      grid-template-columns:42px 1fr;
+      gap:14px;
+      padding:18px 0;
+      border-top:1px solid var(--line);
+      background:transparent;
     }
     .ff-icon{
       display:inline-flex;
@@ -671,16 +570,18 @@
       justify-content:center;
       width:42px;height:42px;
       border-radius:12px;
-      background:rgba(166,133,78,.12);
+      background:rgba(166,133,78,.1);
       color:var(--brass-deep);
       flex:0 0 auto;
     }
     .ff-icon svg{width:22px;height:22px}
     .ff-tile .num{
+      display:block;
       font-family:var(--font-brand);
       color:var(--brass-deep);
-      font-size:1.05rem;
+      font-size:.95rem;
       letter-spacing:-.02em;
+      margin-bottom:4px;
     }
     .ff-tile strong{
       display:block;
@@ -696,33 +597,18 @@
       font-size:.9rem;
       line-height:1.45;
     }
-    .ff-tile.featured{
-      background:
-        radial-gradient(280px 160px at 100% 0%, rgba(196,164,106,.16), transparent 60%),
-        var(--forest);
-      border-color:transparent;
-      color:var(--cream);
-      box-shadow:0 16px 36px rgba(12,37,4,.14);
-    }
-    .ff-tile.featured .ff-icon{
-      background:rgba(196,164,106,.16);
-      color:var(--brass-soft);
-    }
-    .ff-tile.featured .num{color:var(--brass-soft)}
-    .ff-tile.featured strong{color:var(--cream)}
-    .ff-tile.featured small{color:rgba(243,239,230,.78)}
     .ff-sites{
       display:flex;
       flex-wrap:wrap;
       gap:6px;
-      margin-top:14px;
+      margin-top:10px;
     }
     .ff-sites span{
-      padding:5px 9px;
-      border:1px solid rgba(243,239,230,.18);
+      padding:4px 9px;
+      border:1px solid var(--line);
       border-radius:999px;
       font-size:.78rem;
-      color:rgba(243,239,230,.86);
+      color:var(--muted);
     }
 
     /* Scope */
@@ -745,7 +631,14 @@
       align-items:center;
     }
     .ff-upgrade h3{margin-bottom:8px}
-    .ff-upgrade p{color:rgba(243,239,230,.78);max-width:58ch}
+    .ff-upgrade p{color:var(--muted);max-width:58ch}
+    .ff-upgrade.card,
+    .ff-upgrade{
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:22px;
+    }
 
     /* Comparison table */
     .ff-table-wrap{
@@ -963,37 +856,23 @@
     .ff-note{margin-top:14px;color:var(--muted);font-size:.9rem}
 
     @media (max-width:980px){
-      .ff-hero-grid,
-      .ff-consult-grid{grid-template-columns:1fr;gap:28px}
-      .ff-pack{grid-template-columns:1fr;padding:24px 22px}
-      .ff-pack-price{
-        padding:18px 0 0;
-        border-left:0;
-        border-top:1px solid rgba(243,239,230,.16);
-      }
-      .ff-bento-grid.guide,
-      .ff-bento-grid.tools{grid-template-columns:1fr 1fr}
-      .ff-bento-grid.launch{grid-template-columns:1fr}
-      .page-flat-fee .hero{padding-bottom:40px}
+      .ff-save-grid,
+      .ff-consult-grid,
+      .ff-pack{grid-template-columns:1fr;gap:28px}
+      .ff-bento-grid{grid-template-columns:1fr}
+      .page-flat-fee .hero{padding-bottom:52px}
     }
     @media (min-width:981px) and (max-width:1180px){
-      .ff-hero-grid{gap:28px 28px}
       .ff-calc{padding:20px}
-      .page-flat-fee .hero h1{font-size:clamp(2.35rem, 3.2vw, 3.3rem)}
+      .page-flat-fee .hero h1{font-size:clamp(2.4rem, 3.2vw, 3.4rem)}
     }
     @media (max-width:800px){
-      .ff-trust .container,
       .ff-scope,
       .ff-fit,
       .ff-upgrade,
       .ff-net-grid,
       .ff-net-results,
       .ff-form-grid{grid-template-columns:1fr}
-      .ff-trust article + article{
-        border-left:0;
-        padding-left:0;
-        border-top:1px solid var(--line);
-      }
       .ff-upgrade .btn{justify-self:start}
       .ff-table{min-width:640px;font-size:.9rem}
       .ff-table th,
@@ -1007,16 +886,11 @@
       }
       .ff-calc,.ff-form-card{padding:18px}
       .ff-consult{padding:52px 0}
-      .ff-value{padding-top:40px;padding-bottom:48px}
+      .ff-value{padding-top:44px;padding-bottom:40px}
     }
     @media (max-width:600px){
       .page-flat-fee .hero h1{font-size:clamp(2.3rem, 9vw, 3.1rem)}
       .ff-price{flex-direction:column;gap:6px}
-      .ff-hero-chips{grid-template-columns:1fr 1fr}
-      .ff-hero-chips li{font-size:.78rem;padding:6px 8px}
-      .ff-bento-grid.guide,
-      .ff-bento-grid.tools{grid-template-columns:1fr}
-      .ff-pack{padding:22px 18px}
     }
   </style>
 </head>
@@ -1037,8 +911,8 @@
         <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
       <nav class="nav-links" id="site-nav" data-nav aria-label="Primary">
-        <a href="#calculator">Savings</a>
         <a href="#included">Included</a>
+        <a href="#calculator">Savings</a>
         <a href="#compare">Compare</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
@@ -1050,47 +924,163 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-stage">
-        <div class="ff-hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Flat fee home selling</p>
-            <h1 id="hero-title">Sell your home. Keep more of what&rsquo;s yours.</h1>
-            <p class="ff-quote">We&rsquo;re not here to sell your home. We&rsquo;re here to empower you to sell your own and avoid having to hire an agent.</p>
-            <p class="lede">Get the expertise of a licensed Northeast Ohio real estate professional, full MLS exposure, and the tools to sell your home independently, all for one upfront fee of $1,295.</p>
-            <div class="ff-price">
-              <b>$1,295</b>
-              <span>One upfront flat fee for professional prep and your MLS launch</span>
-            </div>
-            <div class="hero-actions">
-              <a class="btn" href="#consult">Book a free 15 minute intro call <span class="arrow" aria-hidden="true">&rarr;</span></a>
-              <a class="btn btn-ghost" href="#how">See how it works</a>
-            </div>
-            <ul class="ff-points">
-              <li>Licensed local guidance</li>
-              <li>Full MLS exposure</li>
-              <li>You stay in control</li>
-            </ul>
-            <div class="ff-hero-preview">
-              <div class="ff-hero-preview-head">
-                <p>Your $1,295 includes</p>
-                <a href="#included">See the full package</a>
-              </div>
-              <ul class="ff-hero-chips">
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-2.6 2.6-4 4.5-4s3.9 1.4 4.5 4M12 19c.6-2.6 2.6-4 4.5-4s3.9 1.4 4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Consultation</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Market analysis</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20H4v-8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="currentColor" stroke-width="1.6"/></svg>Prep walkthrough</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m12 8 1.6 4.4L18 14l-4.4 1.6L12 20l-1.6-4.4L6 14l4.4-1.6L12 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Marketing strategy</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.4 2.6 3.6 5.3 3.6 8S14.4 17.4 12 20c-2.4-2.6-3.6-5.3-3.6-8S9.6 6.6 12 4Z" stroke="currentColor" stroke-width="1.6"/></svg>MLS launch</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="11" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>Sign and lockbox</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5.5h9.5A2.5 2.5 0 0 1 18 8v11.5H8A2 2 0 0 1 6 17.5V5.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 17.5A2 2 0 0 1 8 15.5h10" stroke="currentColor" stroke-width="1.6"/></svg>Selling playbook</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Vendor directory</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h7l4 4V19.5H7V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4.5V9h4.5M9.5 13h5M9.5 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Paperwork</li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6.5v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6.5L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Compliance review</li>
-              </ul>
+        <div class="hero-copy">
+          <p class="eyebrow">Flat fee home selling</p>
+          <h1 id="hero-title">Sell your home. Keep more of what&rsquo;s yours.</h1>
+          <p class="ff-quote">We&rsquo;re not here to sell your home. We&rsquo;re here to empower you to sell your own and avoid having to hire an agent.</p>
+          <p class="lede">Instead of paying a traditional 3% to 4% listing commission, you pay one upfront flat fee of $1,295. A licensed Northeast Ohio real estate professional helps you price, prepare, and launch your home on the MLS, syndicated to Zillow, Realtor.com, Homes.com and major sites. You handle showings, negotiations, and the sale yourself.</p>
+          <div class="ff-price">
+            <b>$1,295</b>
+            <span>One upfront flat fee. No listing commission.</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="#consult">Book a free 15 minute intro call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost" href="#included">See what&rsquo;s included</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ff-value" id="included" aria-labelledby="included-title">
+      <div class="container">
+        <div class="ff-pack">
+          <div>
+            <p class="kicker">What you receive</p>
+            <h2 id="included-title">What you get for $1,295</h2>
+            <p class="ff-pack-lead">This is more than an MLS upload. You get professional preparation, a clear pricing strategy and a complete selling system, so you can sell with confidence.</p>
+            <p class="ff-pack-count">10 included pieces</p>
+          </div>
+          <div class="ff-pack-price">
+            <span class="lbl">One upfront fee</span>
+            <b>$1,295</b>
+            <dl>
+              <dt>MLS placement and administration</dt><dd>$300</dd>
+              <dt>Professional consultation and listing preparation</dt><dd>$995</dd>
+              <dt class="total">Total upfront fee</dt><dd class="total">$1,295</dd>
+            </dl>
+            <p>Collected upfront, regardless of whether your home sells.</p>
+          </div>
+        </div>
+
+        <div class="ff-bento">
+          <div class="ff-bento-group">
+            <h3>Guidance and pricing</h3>
+            <p class="group-sub">Sit down with a licensed agent and price it right.</p>
+            <div class="ff-bento-grid guide">
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-2.6 2.6-4 4.5-4s3.9 1.4 4.5 4M12 19c.6-2.6 2.6-4 4.5-4s3.9 1.4 4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">01</span>
+                  <strong>One hour in person consultation with a licensed real estate agent</strong>
+                  <small>Talk through your goals, timeline and questions face to face.</small>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">02</span>
+                  <strong>Comparative market analysis and recommended listing price</strong>
+                  <small>See what nearby homes sold for and where your home fits. Pricing guidance, not an appraisal.</small>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20H4v-8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">03</span>
+                  <strong>Property walkthrough with preparation recommendations</strong>
+                  <small>Know what to fix, clean or stage before buyers arrive.</small>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m12 8 1.6 4.4L18 14l-4.4 1.6L12 20l-1.6-4.4L6 14l4.4-1.6L12 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">04</span>
+                  <strong>Customized listing and marketing strategy</strong>
+                  <small>A plan built around your home and your local market.</small>
+                </div>
+              </article>
             </div>
           </div>
 
-          <div class="ff-calc" id="calculator" role="region" aria-labelledby="calc-title">
-            <h2 id="calc-title">How much could you keep?</h2>
+          <div class="ff-bento-group">
+            <h3>Listing launch</h3>
+            <p class="group-sub">Get in front of buyers and their agents.</p>
+            <div class="ff-bento-grid launch">
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.4 2.6 3.6 5.3 3.6 8S14.4 17.4 12 20c-2.4-2.6-3.6-5.3-3.6-8S9.6 6.6 12 4Z" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">05</span>
+                  <strong>MLS placement and syndication</strong>
+                  <small>Your listing reaches Zillow, Realtor.com, Homes.com and other major real estate sites.</small>
+                <div class="ff-sites" aria-hidden="true">
+                  <span>Zillow</span>
+                  <span>Realtor.com</span>
+                  <span>Homes.com</span>
+                  <span>Major sites</span>
+                </div>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="11" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">06</span>
+                  <strong>Yard sign and lockbox</strong>
+                  <small>Professional signage and secure showing access.</small>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="ff-bento-group">
+            <h3>Tools and paperwork</h3>
+            <p class="group-sub">Know what to do next, and have the right forms ready.</p>
+            <div class="ff-bento-grid tools">
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 5.5h9.5A2.5 2.5 0 0 1 18 8v11.5H8A2 2 0 0 1 6 17.5V5.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 17.5A2 2 0 0 1 8 15.5h10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">07</span>
+                  <strong>Digital marketing and home selling playbook</strong>
+                  <small>Step by step guidance for marketing, showings, offers and closing.</small>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">08</span>
+                  <strong>Recommended vendor and service provider directory</strong>
+                  <small>Trusted local contacts for photos, inspections, title and more.</small>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h7l4 4V19.5H7V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4.5V9h4.5M9.5 13h5M9.5 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">09</span>
+                  <strong>Marketing materials and relevant transaction paperwork</strong>
+                  <small>The documents you need to move from listing to closing.</small>
+                </div>
+              </article>
+              <article class="ff-tile">
+                <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6.5v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6.5L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div>
+                  <span class="num" aria-hidden="true">10</span>
+                  <strong>Initial disclosure and brokerage compliance review</strong>
+                  <small>Your disclosures and listing details are reviewed before launch.</small>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ff-savings" id="calculator" aria-labelledby="calc-title">
+      <div class="container ff-save-grid">
+        <div class="ff-save-copy">
+          <p class="kicker">How much you save</p>
+          <h2 id="calc-title">How much could you keep?</h2>
+          <p>Compare one upfront flat fee of $1,295 with a traditional 3% to 4% listing commission, then see what that difference could mean for your sale.</p>
+        </div>
+        <div class="ff-calc" role="region" aria-labelledby="calc-title">
             <p class="calc-sub">Compare our flat fee with a traditional listing commission.</p>
 
             <div class="field">
@@ -1179,161 +1169,11 @@
               <p>Collected upfront, regardless of whether your home sells.</p>
             </div>
             <p class="ff-fine">Illustrative comparison of listing costs only. Commissions are negotiable. Actual savings depend on your sale.</p>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="section ff-value" id="included" aria-labelledby="included-title">
-      <div class="container">
-        <div class="ff-pack">
-          <div>
-            <p class="kicker">What you receive</p>
-            <h2 id="included-title">What you get for $1,295</h2>
-            <p class="ff-pack-lead">This is more than an MLS upload. You get professional preparation, a clear pricing strategy and a complete selling system, so you can sell with confidence.</p>
-            <p class="ff-pack-count">10 included pieces</p>
-          </div>
-          <div class="ff-pack-price">
-            <span class="lbl">One upfront fee</span>
-            <b>$1,295</b>
-            <dl>
-              <dt>MLS placement and administration</dt><dd>$300</dd>
-              <dt>Professional consultation and listing preparation</dt><dd>$995</dd>
-              <dt class="total">Total upfront fee</dt><dd class="total">$1,295</dd>
-            </dl>
-            <p>Collected upfront, regardless of whether your home sells.</p>
-          </div>
-        </div>
-
-        <div class="ff-bento">
-          <div class="ff-bento-group">
-            <h3>Guidance and pricing</h3>
-            <p class="group-sub">Sit down with a licensed agent and price it right.</p>
-            <div class="ff-bento-grid guide">
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-2.6 2.6-4 4.5-4s3.9 1.4 4.5 4M12 19c.6-2.6 2.6-4 4.5-4s3.9 1.4 4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                  <span class="num" aria-hidden="true">01</span>
-                </div>
-                <strong>One hour in person consultation with a licensed real estate agent</strong>
-                <small>Talk through your goals, timeline and questions face to face.</small>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                  <span class="num" aria-hidden="true">02</span>
-                </div>
-                <strong>Comparative market analysis and recommended listing price</strong>
-                <small>See what nearby homes sold for and where your home fits. Pricing guidance, not an appraisal.</small>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20H4v-8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                  <span class="num" aria-hidden="true">03</span>
-                </div>
-                <strong>Property walkthrough with preparation recommendations</strong>
-                <small>Know what to fix, clean or stage before buyers arrive.</small>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m12 8 1.6 4.4L18 14l-4.4 1.6L12 20l-1.6-4.4L6 14l4.4-1.6L12 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-                  <span class="num" aria-hidden="true">04</span>
-                </div>
-                <strong>Customized listing and marketing strategy</strong>
-                <small>A plan built around your home and your local market.</small>
-              </article>
-            </div>
-          </div>
-
-          <div class="ff-bento-group">
-            <h3>Listing launch</h3>
-            <p class="group-sub">Get in front of buyers and their agents.</p>
-            <div class="ff-bento-grid launch">
-              <article class="ff-tile featured">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.4 2.6 3.6 5.3 3.6 8S14.4 17.4 12 20c-2.4-2.6-3.6-5.3-3.6-8S9.6 6.6 12 4Z" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                  <span class="num" aria-hidden="true">05</span>
-                </div>
-                <strong>MLS placement and syndication</strong>
-                <small>Your listing reaches Zillow, Realtor.com, Homes.com and other major real estate sites.</small>
-                <div class="ff-sites" aria-hidden="true">
-                  <span>Zillow</span>
-                  <span>Realtor.com</span>
-                  <span>Homes.com</span>
-                  <span>Major sites</span>
-                </div>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="11" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                  <span class="num" aria-hidden="true">06</span>
-                </div>
-                <strong>Yard sign and lockbox</strong>
-                <small>Professional signage and secure showing access.</small>
-              </article>
-            </div>
-          </div>
-
-          <div class="ff-bento-group">
-            <h3>Tools and paperwork</h3>
-            <p class="group-sub">Know what to do next, and have the right forms ready.</p>
-            <div class="ff-bento-grid tools">
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 5.5h9.5A2.5 2.5 0 0 1 18 8v11.5H8A2 2 0 0 1 6 17.5V5.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 17.5A2 2 0 0 1 8 15.5h10" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                  <span class="num" aria-hidden="true">07</span>
-                </div>
-                <strong>Digital marketing and home selling playbook</strong>
-                <small>Step by step guidance for marketing, showings, offers and closing.</small>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                  <span class="num" aria-hidden="true">08</span>
-                </div>
-                <strong>Recommended vendor and service provider directory</strong>
-                <small>Trusted local contacts for photos, inspections, title and more.</small>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h7l4 4V19.5H7V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4.5V9h4.5M9.5 13h5M9.5 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                  <span class="num" aria-hidden="true">09</span>
-                </div>
-                <strong>Marketing materials and relevant transaction paperwork</strong>
-                <small>The documents you need to move from listing to closing.</small>
-              </article>
-              <article class="ff-tile">
-                <div class="ff-tile-top">
-                  <span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6.5v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6.5L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  <span class="num" aria-hidden="true">10</span>
-                </div>
-                <strong>Initial disclosure and brokerage compliance review</strong>
-                <small>Your disclosures and listing details are reviewed before launch.</small>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ff-trust" aria-label="Program highlights">
-      <div class="container">
-        <article>
-          <b>Professionally supported</b>
-          <span>A licensed agent prepares and launches your listing with you</span>
-        </article>
-        <article>
-          <b>Full MLS exposure</b>
-          <span>Syndicated to Zillow, Realtor.com, Homes.com and major sites</span>
-        </article>
-        <article>
-          <b>You run the sale</b>
-          <span>Show, negotiate and decide on your own terms</span>
-        </article>
-      </div>
-    </div>
-
-    <section class="section" id="scope" aria-labelledby="scope-title" style="padding-top:0">
+    <section class="section" id="scope" aria-labelledby="scope-title">
       <div class="container">
         <div class="section-head">
           <p class="kicker">Clear scope</p>
@@ -1366,9 +1206,9 @@
           </article>
         </div>
         <p class="ff-boundary"><strong>Where our role ends:</strong> After launch, Western Reserve Real Estate (Western Reserve Realty LLC) stays involved only as needed for its contractual, regulatory and MLS obligations. Ongoing representation is not included unless it is separately contracted.</p>
-        <div class="panel panel-dark ff-upgrade">
+        <div class="card ff-upgrade">
           <div>
-            <p class="eyebrow">Full service</p>
+            <p class="kicker">Full service</p>
             <h3>Need full support later?</h3>
             <p>If an offer gets tricky, or you decide you want full representation down the road, you can upgrade to full service with Western Reserve Real Estate. No pressure, and only if you want it.</p>
           </div>
